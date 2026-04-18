@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Diallo — Boutique de Vêtements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --or: #C9A96E; --or-light: #F5ECD7;
+      --noir: #0A0A0A; --blanc: #FAFAF8;
+      --gris: #6B6B6B; --border: rgba(201,169,110,0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background: var(--blanc); color: var(--noir); }
+    a { text-decoration: none; color: inherit; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 48px; background: rgba(250,250,248,0.95);
+      backdrop-filter: blur(10px); border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-logo span { color: var(--or); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); cursor: pointer; transition: color .2s; }
+    .nav-links a:hover { color: var(--or); }
+    .nav-cta { background: var(--or) !important; color: var(--blanc) !important; padding: 10px 24px !important; }
+
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: var(--noir); position: relative; overflow: hidden; padding-top: 80px;
+    }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+    .hero-content { position: relative; z-index: 2; padding: 0 48px; max-width: 700px; }
+    .hero-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--or); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .hero-label::before { content: ''; width: 32px; height: 0.5px; background: var(--or); }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; line-height: 1.05; color: var(--blanc); margin-bottom: 24px; }
+    .hero h1 em { font-style: italic; color: var(--or); }
+    .hero p { font-size: 15px; color: rgba(250,250,248,0.7); line-height: 1.8; margin-bottom: 40px; max-width: 440px; }
+    .hero-btns { display: flex; gap: 16px; }
+    .btn-gold { background: var(--or); color: var(--noir); padding: 14px 36px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-family: 'Jost', sans-serif; font-weight: 500; border: none; cursor: pointer; transition: opacity .2s; }
+    .btn-gold:hover { opacity: .85; }
+    .btn-outline-light { background: transparent; color: var(--blanc); padding: 14px 36px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-family: 'Jost', sans-serif; border: 0.5px solid rgba(250,250,248,0.4); cursor: pointer; transition: all .2s; }
+    .btn-outline-light:hover { border-color: var(--or); color: var(--or); }
+
+    .section { padding: 96px 48px; }
+    .section-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--or); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+    .section-label::before { content: ''; width: 24px; height: 0.5px; background: var(--or); }
+    .section h2 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; margin-bottom: 12px; }
+    .section-desc { font-size: 14px; color: var(--gris); margin-bottom: 48px; }
+
+    .cat-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+    .cat-btn { padding: 10px 24px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif; border: 0.5px solid var(--border); background: transparent; color: var(--gris); transition: all .2s; }
+    .cat-btn.active, .cat-btn:hover { background: var(--or); color: var(--noir); border-color: var(--or); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .products-section { display: none; }
+    .products-section.active { display: grid; }
+
+    .product-card { cursor: pointer; }
+    .product-img { height: 360px; overflow: hidden; position: relative; margin-bottom: 16px; background: var(--or-light); }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-badge { position: absolute; top: 16px; left: 16px; background: var(--or); color: var(--noir); font-size: 10px; padding: 4px 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .product-badge.dark { background: var(--noir); color: var(--blanc); }
+    .product-badge.red { background: #c0392b; color: var(--blanc); }
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; margin-bottom: 4px; }
+    .product-price { font-size: 14px; color: var(--or); font-weight: 500; }
+    .product-old { font-size: 12px; color: var(--gris); text-decoration: line-through; margin-left: 8px; }
+    .product-material { font-size: 12px; color: var(--gris); margin-top: 2px; }
+    .product-sizes { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .size { font-size: 11px; padding: 3px 8px; border: 0.5px solid var(--border); color: var(--gris); }
+
+    .about { background: var(--or-light); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-img { height: 500px; overflow: hidden; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text p { font-size: 15px; color: var(--gris); line-height: 1.9; margin-bottom: 20px; }
+    .about-stats { display: flex; gap: 40px; margin-top: 40px; }
+    .stat-val { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--or); }
+    .stat-lbl { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .service-card { padding: 32px; border: 0.5px solid var(--border); transition: all .2s; }
+    .service-card:hover { border-color: var(--or); background: var(--or-light); }
+    .service-icon { font-size: 28px; margin-bottom: 16px; }
+    .service-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; margin-bottom: 8px; }
+    .service-card p { font-size: 13px; color: var(--gris); line-height: 1.7; }
+
+    .contact { background: var(--noir); }
+    .contact h2 { color: var(--blanc); }
+    .contact .section-desc { color: rgba(250,250,248,0.5); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+    .contact-detail-icon { font-size: 18px; }
+    .contact-detail-text strong { color: var(--blanc); display: block; font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .contact-detail-text span { font-size: 13px; color: rgba(250,250,248,0.5); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--or); }
+    .form-group input, .form-group textarea, .form-group select { background: rgba(255,255,255,0.05); border: 0.5px solid rgba(201,169,110,0.3); color: var(--blanc); padding: 12px 16px; font-size: 14px; font-family: 'Jost', sans-serif; outline: none; transition: border-color .2s; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--or); }
+    .form-group select option { background: var(--noir); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    footer { background: #050505; padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid var(--border); }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; letter-spacing: .12em; color: var(--blanc); }
+    .footer-logo span { color: var(--or); }
+    footer p { font-size: 12px; color: rgba(250,250,248,0.3); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 12px; color: rgba(250,250,248,0.4); transition: color .2s; }
+    .footer-links a:hover { color: var(--or); }
+
+    .float-wa { position: fixed; bottom: 28px; right: 28px; background: #25D366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 1000; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .2s; }
+    .float-wa:hover { transform: scale(1.1); }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero-content { padding: 100px 24px 80px; }
+      .hero h1 { font-size: 42px; }
+      .section { padding: 64px 24px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+    @media (max-width: 500px) { .products-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Maison <span>Diallo</span></div>
+  <div class="nav-links">
+    <a onclick="showCat('femme')">Femme</a>
+    <a onclick="showCat('homme')">Homme</a>
+    <a onclick="showCat('enfant')">Enfants</a>
+    <a href="#about">À propos</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1400&q=80" alt="Mode africaine">
+  </div>
+  <div class="hero-content">
+    <div class="hero-label">Boutique de mode — Dakar 🇸🇳</div>
+    <h1>L'élégance<br><em>africaine</em><br>réinventée</h1>
+    <p>Découvrez notre collection de vêtements modernes inspirés des tissus et traditions africaines. Wax, bazin, soie — pour chaque occasion.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('produits').scrollIntoView({behavior:'smooth'})">Voir les collections</button>
+      <button class="btn-outline-light" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Nous contacter</button>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in" id="produits">
+  <div class="section-label">Collections</div>
+  <h2>Nos vêtements</h2>
+  <p class="section-desc">Sélectionnez une catégorie pour découvrir nos articles</p>
+
+  <div class="cat-nav">
+    <button class="cat-btn active" onclick="showCat('tous')">Tous</button>
+    <button class="cat-btn" onclick="showCat('femme')">Femme</button>
+    <button class="cat-btn" onclick="showCat('homme')">Homme</button>
+    <button class="cat-btn" onclick="showCat('enfant')">Enfants</button>
+  </div>
+
+  <!-- TOUS -->
+  <div class="products-grid products-section active" id="cat-tous">
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1590330297626-d7aff25a0431?w=500&q=80" alt="Robe Wax">
+        <div class="product-badge">Nouveau</div>
+      </div>
+      <div class="product-name">Robe Wax Élégance</div>
+      <div><span class="product-price">35 000 FCFA</span></div>
+      <div class="product-material">Tissu wax 100% coton</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=500&q=80" alt="Ensemble Bazin Homme">
+        <div class="product-badge dark">Populaire</div>
+      </div>
+      <div class="product-name">Ensemble Bazin Homme</div>
+      <div><span class="product-price">45 000 FCFA</span></div>
+      <div class="product-material">Bazin riche brodé</div>
+      <div class="product-sizes"><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&q=80" alt="Robe Enfant">
+        <div class="product-badge">Nouveau</div>
+      </div>
+      <div class="product-name">Robe Enfant Wax</div>
+      <div><span class="product-price">15 000 FCFA</span></div>
+      <div class="product-material">Tissu wax coton</div>
+      <div class="product-sizes"><span class="size">2-3 ans</span><span class="size">4-5 ans</span><span class="size">6-7 ans</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=500&q=80" alt="Boubou Femme">
+        <div class="product-badge red">Promo</div>
+      </div>
+      <div class="product-name">Boubou Femme Luxe</div>
+      <div><span class="product-price">28 000 FCFA</span><span class="product-old">38 000 FCFA</span></div>
+      <div class="product-material">Soie naturelle</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80" alt="Grand Boubou Homme">
+        <div class="product-badge dark">Exclusif</div>
+      </div>
+      <div class="product-name">Grand Boubou Homme</div>
+      <div><span class="product-price">55 000 FCFA</span></div>
+      <div class="product-material">Bazin getzner</div>
+      <div class="product-sizes"><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1476234251651-f353703a034d?w=500&q=80" alt="Ensemble Enfant">
+      </div>
+      <div class="product-name">Ensemble Garçon</div>
+      <div><span class="product-price">18 000 FCFA</span></div>
+      <div class="product-material">Bazin léger</div>
+      <div class="product-sizes"><span class="size">3-4 ans</span><span class="size">5-6 ans</span><span class="size">7-8 ans</span></div>
+    </div>
+  </div>
+
+  <!-- FEMME -->
+  <div class="products-grid products-section" id="cat-femme">
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1590330297626-d7aff25a0431?w=500&q=80" alt="Robe Wax">
+        <div class="product-badge">Nouveau</div>
+      </div>
+      <div class="product-name">Robe Wax Élégance</div>
+      <div><span class="product-price">35 000 FCFA</span></div>
+      <div class="product-material">Tissu wax 100% coton</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=500&q=80" alt="Boubou Femme">
+        <div class="product-badge red">Promo</div>
+      </div>
+      <div class="product-name">Boubou Femme Luxe</div>
+      <div><span class="product-price">28 000 FCFA</span><span class="product-old">38 000 FCFA</span></div>
+      <div class="product-material">Soie naturelle</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Tailleur Femme">
+      </div>
+      <div class="product-name">Tailleur Femme Wax</div>
+      <div><span class="product-price">42 000 FCFA</span></div>
+      <div class="product-material">Wax premium</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&q=80" alt="Robe Longue">
+        <div class="product-badge dark">Exclusif</div>
+      </div>
+      <div class="product-name">Robe Longue Wax</div>
+      <div><span class="product-price">38 000 FCFA</span></div>
+      <div class="product-material">Wax hollandais</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?w=500&q=80" alt="Ensemble Femme">
+        <div class="product-badge">Nouveau</div>
+      </div>
+      <div class="product-name">Ensemble 2 Pièces</div>
+      <div><span class="product-price">48 000 FCFA</span></div>
+      <div class="product-material">Bazin souple</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=500&q=80" alt="Robe Soirée">
+      </div>
+      <div class="product-name">Robe Soirée Brodée</div>
+      <div><span class="product-price">55 000 FCFA</span></div>
+      <div class="product-material">Bazin brodé main</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span></div>
+    </div>
+  </div>
+
+  <!-- HOMME -->
+  <div class="products-grid products-section" id="cat-homme">
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=500&q=80" alt="Ensemble Bazin">
+        <div class="product-badge dark">Populaire</div>
+      </div>
+      <div class="product-name">Ensemble Bazin Homme</div>
+      <div><span class="product-price">45 000 FCFA</span></div>
+      <div class="product-material">Bazin riche brodé</div>
+      <div class="product-sizes"><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80" alt="Grand Boubou">
+        <div class="product-badge">Nouveau</div>
+      </div>
+      <div class="product-name">Grand Boubou Homme</div>
+      <div><span class="product-price">55 000 FCFA</span></div>
+      <div class="product-material">Bazin getzner</div>
+      <div class="product-sizes"><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=500&q=80" alt="Chemise Homme">
+      </div>
+      <div class="product-name">Chemise Wax Homme</div>
+      <div><span class="product-price">22 000 FCFA</span></div>
+      <div class="product-material">Wax coton</div>
+      <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Kaftan Homme">
+        <div class="product-badge red">Promo</div>
+      </div>
+      <div class="product-name">Kaftan Homme</div>
+      <div><span class="product-price">32 000 FCFA</span><span class="product-old">42 000 FCFA</span></div>
+      <div class="product-material">Soie naturelle</div>
+      <div class="product-sizes"><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80" alt="Costume Homme">
+      </div>
+      <div class="product-name">Costume Bazin Homme</div>
+      <div><span class="product-price">65 000 FCFA</span></div>
+      <div class="product-material">Bazin riche premium</div>
+      <div class="product-sizes"><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=500&q=80" alt="Tenue Cérémonie">
+        <div class="product-badge dark">Exclusif</div>
+      </div>
+      <div class="product-name">Tenue Cérémonie</div>
+      <div><span class="product-price">75 000 FCFA</span></div>
+      <div class="product-material">Bazin brodé or</div>
+      <div class="product-sizes"><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+    </div>
+  </div>
+
+  <!-- ENFANTS -->
+  <div class="products-grid products-section" id="cat-enfant">
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&q=80" alt="Robe Enfant">
+        <div class="product-badge">Nouveau</div>
+      </div>
+      <div class="product-name">Robe Enfant Wax</div>
+      <div><span class="product-price">15 000 FCFA</span></div>
+      <div class="product-material">Tissu wax coton</div>
+      <div class="product-sizes"><span class="size">2-3 ans</span><span class="size">4-5 ans</span><span class="size">6-7 ans</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1476234251651-f353703a034d?w=500&q=80" alt="Ensemble Garçon">
+        <div class="product-badge dark">Populaire</div>
+      </div>
+      <div class="product-name">Ensemble Garçon</div>
+      <div><span class="product-price">18 000 FCFA</span></div>
+      <div class="product-material">Bazin léger</div>
+      <div class="product-sizes"><span class="size">3-4 ans</span><span class="size">5-6 ans</span><span class="size">7-8 ans</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500&q=80" alt="Tenue Fête">
+        <div class="product-badge red">Promo</div>
+      </div>
+      <div class="product-name">Tenue Fête Enfant</div>
+      <div><span class="product-price">12 000 FCFA</span><span class="product-old">18 000 FCFA</span></div>
+      <div class="product-material">Wax brillant</div>
+      <div class="product-sizes"><span class="size">2-3 ans</span><span class="size">4-5 ans</span><span class="size">6-7 ans</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=500&q=80" alt="Boubou Enfant">
+        <div class="product-badge">Nouveau</div>
+      </div>
+      <div class="product-name">Boubou Enfant</div>
+      <div><span class="product-price">14 000 FCFA</span></div>
+      <div class="product-material">Bazin souple</div>
+      <div class="product-sizes"><span class="size">3-4 ans</span><span class="size">5-6 ans</span><span class="size">7-8 ans</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500&q=80" alt="Tenue Baptême">
+      </div>
+      <div class="product-name">Tenue Baptême Bébé</div>
+      <div><span class="product-price">20 000 FCFA</span></div>
+      <div class="product-material">Broderie fine</div>
+      <div class="product-sizes"><span class="size">0-6 mois</span><span class="size">6-12 mois</span><span class="size">1-2 ans</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=500&q=80" alt="Ensemble Jumeaux">
+        <div class="product-badge dark">Exclusif</div>
+      </div>
+      <div class="product-name">Ensemble Jumeaux</div>
+      <div><span class="product-price">28 000 FCFA</span></div>
+      <div class="product-material">Wax assorti</div>
+      <div class="product-sizes"><span class="size">2-3 ans</span><span class="size">4-5 ans</span><span class="size">6-7 ans</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section about fade-in" id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Atelier couture">
+    </div>
+    <div>
+      <div class="section-label">Notre histoire</div>
+      <h2>Une passion pour la mode africaine</h2>
+      <p>Fondée à Dakar, Maison Diallo est née d'une passion pour les tissus africains et la mode contemporaine. Nous proposons des créations qui allient tradition et modernité.</p>
+      <p>Chaque pièce est confectionnée avec soin par nos artisans locaux, en utilisant des tissus authentiques sourcés directement auprès des meilleurs fournisseurs du Sénégal.</p>
+      <div class="about-stats">
+        <div><div class="stat-val">500+</div><div class="stat-lbl">Clients satisfaits</div></div>
+        <div><div class="stat-val">5+</div><div class="stat-lbl">Ans d'expérience</div></div>
+        <div><div class="stat-val">100%</div><div class="stat-lbl">Fait à Dakar</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Services</div>
+  <h2>Ce que nous proposons</h2>
+  <p class="section-desc">Des services adaptés à vos besoins</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">✂️</div><h3>Confection sur mesure</h3><p>Vos tenues selon vos mensurations et goûts, dans les délais convenus.</p></div>
+    <div class="service-card"><div class="service-icon">🚚</div><h3>Livraison à domicile</h3><p>Livraison rapide dans tout Dakar et ses environs.</p></div>
+    <div class="service-card"><div class="service-icon">🎁</div><h3>Emballage cadeau</h3><p>Service d'emballage élégant pour toutes vos occasions spéciales.</p></div>
+  </div>
+</section>
+
+<section class="section contact fade-in" id="contact">
+  <div class="section-label">Contact</div>
+  <h2>Visitez-nous ou contactez-nous</h2>
+  <p class="section-desc">Disponible tous les jours sauf dimanche</p>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-detail"><span class="contact-detail-icon">📍</span><div class="contact-detail-text"><strong>Adresse</strong><span>Rue 10, Médina — Dakar, Sénégal</span></div></div>
+      <div class="contact-detail"><span class="contact-detail-icon">📞</span><div class="contact-detail-text"><strong>Téléphone / WhatsApp</strong><span>+221 77 000 00 00</span></div></div>
+      <div class="contact-detail"><span class="contact-detail-icon">🕐</span><div class="contact-detail-text"><strong>Horaires</strong><span>Lun–Sam : 9h00 – 19h00</span></div></div>
+      <div class="contact-detail"><span class="contact-detail-icon">📧</span><div class="contact-detail-text"><strong>Email</strong><span>contact@maisondiallo.sn</span></div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Votre nom</label><input type="text" placeholder="Aminata Diallo"></div>
+        <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="+221 77 000 00 00"></div>
+      </div>
+      <div class="form-group">
+        <label>Service souhaité</label>
+        <select><option>Achat en boutique</option><option>Confection sur mesure</option><option>Livraison à domicile</option><option>Autre demande</option></select>
+      </div>
+      <div class="form-group"><label>Votre message</label><textarea rows="4" placeholder="Décrivez votre demande..."></textarea></div>
+      <button class="btn-gold" style="width:100%;padding:16px;">Envoyer le message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Maison <span>Diallo</span></div>
+  <p>© 2026 Maison Diallo — Tous droits réservés</p>
+  <div class="footer-links"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">WhatsApp</a></div>
+</footer>
+
+<a href="https://wa.me/221770000000" class="float-wa" title="WhatsApp">💬</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function showCat(cat) {
+    document.querySelectorAll('.products-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('cat-' + cat).classList.add('active');
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      const map = { tous: 'Tous', femme: 'Femme', homme: 'Homme', enfant: 'Enfants' };
+      if (b.textContent === map[cat]) b.classList.add('active');
+    });
+    document.getElementById('produits').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

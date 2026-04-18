@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabinet Médical Dr. Diallo — Dakar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bleu: #1A6B8A;
+      --bleu-light: #E8F4F8;
+      --bleu-dark: #0D3D52;
+      --vert: #27AE60;
+      --vert-light: #EAFAF1;
+      --blanc: #F8FDFF;
+      --noir: #0D1F2D;
+      --gris: #6B7E8A;
+      --border: rgba(26,107,138,0.15);
+      --bg2: #F0F8FC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--blanc); color: var(--noir); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 48px;
+      background: rgba(248,253,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon { width: 38px; height: 38px; background: var(--bleu); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; font-weight: 700; }
+    .nav-logo-text { font-size: 15px; font-weight: 600; line-height: 1.2; }
+    .nav-logo-text span { display: block; font-size: 11px; color: var(--gris); font-weight: 400; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { font-size: 13px; color: var(--gris); transition: color .2s; cursor: pointer; }
+    .nav-links a:hover { color: var(--bleu); }
+    .nav-cta { background: var(--bleu) !important; color: #fff !important; padding: 10px 24px !important; border-radius: 8px; font-weight: 600 !important; }
+    .nav-urgence { background: #E74C3C !important; color: #fff !important; padding: 10px 20px !important; border-radius: 8px; font-weight: 600 !important; font-size: 12px !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px; overflow: hidden;
+      background: var(--blanc);
+    }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--vert-light); color: var(--vert);
+      font-size: 12px; padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 24px; width: fit-content; font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 46px; font-weight: 700; line-height: 1.2;
+      color: var(--noir); margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--bleu); }
+    .hero p { font-size: 15px; color: var(--gris); line-height: 1.8; margin-bottom: 32px; max-width: 420px; font-weight: 300; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+    .btn-bleu { background: var(--bleu); color: #fff; padding: 13px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; border: none; cursor: pointer; transition: opacity .2s; }
+    .btn-bleu:hover { opacity: .88; }
+    .btn-urgence { background: #E74C3C; color: #fff; padding: 13px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; border: none; cursor: pointer; transition: opacity .2s; }
+    .btn-urgence:hover { opacity: .88; }
+    .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-card { background: var(--bg2); border-radius: 10px; padding: 16px; border: 0.5px solid var(--border); }
+    .hero-card-icon { font-size: 22px; margin-bottom: 8px; }
+    .hero-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .hero-card p { font-size: 11px; color: var(--gris); font-weight: 300; }
+    .hero-right { position: relative; overflow: hidden; background: var(--bleu-dark); }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+    .hero-right-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, var(--bleu-dark) 100%); }
+    .hero-right-info {
+      position: absolute; bottom: 32px; left: 32px; right: 32px;
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+      border: 0.5px solid rgba(255,255,255,0.2); border-radius: 12px;
+      padding: 18px 20px; display: flex; gap: 24px;
+    }
+    .hero-stat-val { font-size: 24px; font-weight: 700; color: #fff; }
+    .hero-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+    /* SECTIONS */
+    .section { padding: 88px 48px; }
+    .section-label { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; font-weight: 600; }
+    .section h2 { font-family: 'Merriweather', serif; font-size: 36px; font-weight: 700; margin-bottom: 12px; line-height: 1.25; }
+    .section-desc { font-size: 15px; color: var(--gris); margin-bottom: 48px; line-height: 1.8; max-width: 560px; font-weight: 300; }
+
+    /* SERVICES */
+    .services-bg { background: var(--bg2); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-card {
+      background: #fff; border-radius: 14px; padding: 28px;
+      border: 0.5px solid var(--border);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,107,138,0.1); border-color: var(--bleu); }
+    .service-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
+    .icon-bleu { background: var(--bleu-light); }
+    .icon-vert { background: var(--vert-light); }
+    .icon-or { background: #FEF9E7; }
+    .service-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .service-card p { font-size: 13px; color: var(--gris); line-height: 1.6; margin-bottom: 16px; font-weight: 300; }
+    .service-price { font-size: 15px; font-weight: 700; color: var(--bleu); }
+    .service-duration { font-size: 11px; color: var(--gris); margin-top: 3px; font-weight: 300; }
+    .service-rdv { margin-top: 16px; background: var(--bleu-light); color: var(--bleu); font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 6px; cursor: pointer; border: none; font-family: 'Plus Jakarta Sans', sans-serif; transition: all .2s; width: 100%; }
+    .service-rdv:hover { background: var(--bleu); color: #fff; }
+
+    /* MÉDECINS */
+    .medecins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .medecin-card { background: #fff; border-radius: 16px; overflow: hidden; border: 0.5px solid var(--border); transition: transform .2s; }
+    .medecin-card:hover { transform: translateY(-4px); }
+    .medecin-img { height: 260px; overflow: hidden; }
+    .medecin-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .medecin-body { padding: 20px; }
+    .medecin-name { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .medecin-spec { font-size: 13px; color: var(--bleu); font-weight: 600; margin-bottom: 8px; }
+    .medecin-desc { font-size: 12px; color: var(--gris); line-height: 1.6; margin-bottom: 14px; font-weight: 300; }
+    .medecin-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .medecin-tag { font-size: 10px; padding: 3px 10px; background: var(--bleu-light); color: var(--bleu); border-radius: 20px; font-weight: 500; }
+    .medecin-rdv { width: 100%; background: var(--bleu); color: #fff; font-size: 13px; font-weight: 600; padding: 10px; border-radius: 8px; border: none; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; transition: opacity .2s; }
+    .medecin-rdv:hover { opacity: .85; }
+
+    /* HORAIRES */
+    .horaires-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .horaires-table { background: #fff; border-radius: 16px; overflow: hidden; border: 0.5px solid var(--border); }
+    .horaires-header { background: var(--bleu); color: #fff; padding: 16px 24px; font-weight: 600; font-size: 15px; }
+    .horaires-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-bottom: 0.5px solid var(--border); }
+    .horaires-row:last-child { border-bottom: none; }
+    .horaires-row.fermé .horaires-heure { color: #E74C3C; font-weight: 600; }
+    .horaires-jour { font-size: 14px; font-weight: 500; }
+    .horaires-heure { font-size: 13px; color: var(--bleu); font-weight: 600; }
+    .urgence-box { background: #FFF5F5; border: 1px solid rgba(231,76,60,0.2); border-radius: 16px; padding: 28px; }
+    .urgence-box h3 { font-size: 18px; font-weight: 700; color: #E74C3C; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .urgence-box p { font-size: 14px; color: var(--gris); line-height: 1.7; margin-bottom: 20px; font-weight: 300; }
+    .urgence-tel { font-size: 28px; font-weight: 700; color: #E74C3C; margin-bottom: 16px; }
+    .info-box { background: var(--bleu-light); border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .info-box h4 { font-size: 14px; font-weight: 600; color: var(--bleu); margin-bottom: 10px; }
+    .info-box p { font-size: 13px; color: var(--gris); line-height: 1.7; font-weight: 300; }
+
+    /* TEMOIGNAGES */
+    .temoignages-bg { background: var(--bleu-dark); }
+    .temoignages-bg h2 { color: #fff; }
+    .temoignages-bg .section-desc { color: rgba(255,255,255,0.5); }
+    .temoignages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .temoignage-card { background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 24px; }
+    .temoignage-stars { color: #F39C12; font-size: 14px; margin-bottom: 14px; }
+    .temoignage-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px; font-style: italic; font-weight: 300; }
+    .temoignage-author { display: flex; align-items: center; gap: 12px; }
+    .temoignage-avatar { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; }
+    .temoignage-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .temoignage-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .temoignage-role { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+    /* RENDEZ-VOUS */
+    .rdv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .rdv-info h3 { font-family: 'Merriweather', serif; font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+    .rdv-info p { font-size: 14px; color: var(--gris); line-height: 1.8; margin-bottom: 28px; font-weight: 300; }
+    .rdv-contact { display: flex; flex-direction: column; gap: 16px; }
+    .rdv-contact-item { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--bg2); border-radius: 10px; border: 0.5px solid var(--border); }
+    .rdv-contact-icon { font-size: 22px; width: 44px; height: 44px; background: var(--bleu-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rdv-contact-text strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .rdv-contact-text span { font-size: 12px; color: var(--gris); font-weight: 300; }
+    .rdv-form { background: var(--bg2); border-radius: 16px; padding: 36px; border: 0.5px solid var(--border); }
+    .rdv-form h3 { font-size: 18px; font-weight: 600; margin-bottom: 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--bleu); font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea { background: #fff; border: 0.5px solid var(--border); color: var(--noir); padding: 12px 16px; font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif; outline: none; border-radius: 8px; transition: border-color .2s; font-weight: 300; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--bleu); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* FOOTER */
+    footer { background: var(--noir); padding: 56px 48px 32px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 0.5px solid rgba(255,255,255,0.08); }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .footer-logo-icon { width: 36px; height: 36px; background: var(--bleu); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .footer-logo-text { font-size: 15px; font-weight: 600; color: #fff; }
+    .footer-desc { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.7; font-weight: 300; }
+    .footer-col h4 { font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 16px; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 10px; cursor: pointer; font-weight: 300; }
+    .footer-col a:hover { color: #5BA4C7; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.25); font-weight: 300; }
+
+    .float-wa { position: fixed; bottom: 28px; right: 28px; background: #25D366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 1000; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .2s; }
+    .float-wa:hover { transform: scale(1.1); }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links a:not(.nav-cta):not(.nav-urgence) { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 300px; }
+      .hero-left { padding: 48px 24px; }
+      .hero h1 { font-size: 32px; }
+      .section { padding: 64px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .medecins-grid { grid-template-columns: 1fr; }
+      .horaires-grid { grid-template-columns: 1fr; }
+      .temoignages-grid { grid-template-columns: 1fr; }
+      .rdv-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🏥</div>
+    <div class="nav-logo-text">
+      Cabinet Dr. Diallo
+      <span>Médecine Générale & Spécialisée</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#medecins">Médecins</a>
+    <a href="#horaires">Horaires</a>
+    <a href="#rdv" class="nav-cta">Prendre RDV</a>
+    <a href="tel:+221770000000" class="nav-urgence">🚨 Urgence</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">✅ Cabinet agréé — Dakar 🇸🇳</div>
+    <h1>Votre santé,<br>notre <span>priorité</span><br>absolue</h1>
+    <p>Un cabinet médical moderne avec une équipe de médecins spécialisés, des équipements de pointe et un accueil chaleureux pour toute la famille.</p>
+    <div class="hero-btns">
+      <button class="btn-bleu" onclick="document.getElementById('rdv').scrollIntoView({behavior:'smooth'})">📅 Prendre rendez-vous</button>
+      <button class="btn-urgence" onclick="window.location='tel:+221770000000'">🚨 Urgence : Appeler</button>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-icon">⏰</div>
+        <h4>Ouvert 6j/7</h4>
+        <p>Lun–Sam de 8h à 20h</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🚑</div>
+        <h4>Urgences 24h/24</h4>
+        <p>Disponible à toute heure</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">💊</div>
+        <h4>Pharmacie sur place</h4>
+        <p>Médicaments disponibles</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🔬</div>
+        <h4>Laboratoire</h4>
+        <p>Analyses sur place</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80" alt="Cabinet médical">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-right-info">
+      <div><div class="hero-stat-val">15+</div><div class="hero-stat-lbl">Ans d'expérience</div></div>
+      <div><div class="hero-stat-val">5000+</div><div class="hero-stat-lbl">Patients suivis</div></div>
+      <div><div class="hero-stat-val">8</div><div class="hero-stat-lbl">Médecins spécialisés</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-bg fade-in" id="services">
+  <div class="section-label">Nos spécialités</div>
+  <h2>Services médicaux disponibles</h2>
+  <p class="section-desc">Des soins complets pour toute la famille, de la médecine générale aux spécialités médicales.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon icon-bleu">🩺</div>
+      <h3>Médecine Générale</h3>
+      <p>Consultation, suivi des maladies chroniques, bilan de santé complet et prescriptions médicales.</p>
+      <div class="service-price">5 000 FCFA</div>
+      <div class="service-duration">⏱ 20-30 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Médecine Générale')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-vert">🫀</div>
+      <h3>Cardiologie</h3>
+      <p>Électrocardiogramme, suivi hypertension, maladies cardiaques et prévention cardiovasculaire.</p>
+      <div class="service-price">15 000 FCFA</div>
+      <div class="service-duration">⏱ 45 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Cardiologie')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-or">🧠</div>
+      <h3>Neurologie</h3>
+      <p>Maux de tête chroniques, épilepsie, AVC, troubles du sommeil et maladies neurologiques.</p>
+      <div class="service-price">18 000 FCFA</div>
+      <div class="service-duration">⏱ 45 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Neurologie')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-bleu">👶</div>
+      <h3>Pédiatrie</h3>
+      <p>Suivi de la croissance, vaccinations, maladies infantiles et consultations nourrissons.</p>
+      <div class="service-price">8 000 FCFA</div>
+      <div class="service-duration">⏱ 30 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Pédiatrie')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-vert">🔬</div>
+      <h3>Analyses & Laboratoire</h3>
+      <p>Prise de sang, analyses d'urine, bilan complet, glycémie et tous types d'analyses médicales.</p>
+      <div class="service-price">3 000 FCFA</div>
+      <div class="service-duration">⏱ 15 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Analyses & Laboratoire')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-or">🦷</div>
+      <h3>Dentisterie</h3>
+      <p>Soins dentaires, détartrage, extraction, prothèses et blanchissement des dents.</p>
+      <div class="service-price">10 000 FCFA</div>
+      <div class="service-duration">⏱ 30-60 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Dentisterie')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-bleu">👁️</div>
+      <h3>Ophtalmologie</h3>
+      <p>Examen de la vue, prescription lunettes, glaucome, cataracte et maladies oculaires.</p>
+      <div class="service-price">12 000 FCFA</div>
+      <div class="service-duration">⏱ 30 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Ophtalmologie')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-vert">🤰</div>
+      <h3>Gynécologie & Obstétrique</h3>
+      <p>Suivi de grossesse, échographies, consultations gynécologiques et planning familial.</p>
+      <div class="service-price">15 000 FCFA</div>
+      <div class="service-duration">⏱ 45 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Gynécologie')">Prendre RDV</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-or">🦴</div>
+      <h3>Orthopédie</h3>
+      <p>Fractures, entorses, douleurs articulaires, colonne vertébrale et rééducation.</p>
+      <div class="service-price">16 000 FCFA</div>
+      <div class="service-duration">⏱ 40 minutes</div>
+      <button class="service-rdv" onclick="prendreRDV('Orthopédie')">Prendre RDV</button>
+    </div>
+  </div>
+</section>
+
+<!-- MÉDECINS -->
+<section class="section fade-in" id="medecins">
+  <div class="section-label">Notre équipe</div>
+  <h2>Nos médecins spécialistes</h2>
+  <p class="section-desc">Une équipe de médecins expérimentés et passionnés, à votre service pour votre santé.</p>
+  <div class="medecins-grid">
+    <div class="medecin-card">
+      <div class="medecin-img">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Diallo">
+      </div>
+      <div class="medecin-body">
+        <div class="medecin-name">Dr. Amadou Diallo</div>
+        <div class="medecin-spec">Médecin Généraliste & Directeur</div>
+        <div class="medecin-desc">Médecin généraliste avec 20 ans d'expérience. Fondateur du cabinet, spécialisé dans le suivi des maladies chroniques.</div>
+        <div class="medecin-tags">
+          <span class="medecin-tag">Diabète</span>
+          <span class="medecin-tag">Hypertension</span>
+          <span class="medecin-tag">Bilan santé</span>
+        </div>
+        <button class="medecin-rdv" onclick="prendreRDV('Dr. Amadou Diallo')">Prendre rendez-vous</button>
+      </div>
+    </div>
+    <div class="medecin-card">
+      <div class="medecin-img">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Mbaye">
+      </div>
+      <div class="medecin-body">
+        <div class="medecin-name">Dr. Fatou Mbaye</div>
+        <div class="medecin-spec">Pédiatre & Néonatologue</div>
+        <div class="medecin-desc">Spécialiste de l'enfant de la naissance à l'adolescence. Formée à Paris, 12 ans d'expérience en pédiatrie.</div>
+        <div class="medecin-tags">
+          <span class="medecin-tag">Nourrissons</span>
+          <span class="medecin-tag">Vaccinations</span>
+          <span class="medecin-tag">Croissance</span>
+        </div>
+        <button class="medecin-rdv" onclick="prendreRDV('Dr. Fatou Mbaye')">Prendre rendez-vous</button>
+      </div>
+    </div>
+    <div class="medecin-card">
+      <div class="medecin-img">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80" alt="Dr. Ndiaye">
+      </div>
+      <div class="medecin-body">
+        <div class="medecin-name">Dr. Oumar Ndiaye</div>
+        <div class="medecin-spec">Cardiologue</div>
+        <div class="medecin-desc">Cardiologue interventionnel avec 15 ans d'expérience. Spécialisé dans la prévention et le traitement des maladies cardiovasculaires.</div>
+        <div class="medecin-tags">
+          <span class="medecin-tag">ECG</span>
+          <span class="medecin-tag">Hypertension</span>
+          <span class="medecin-tag">Insuffisance cardiaque</span>
+        </div>
+        <button class="medecin-rdv" onclick="prendreRDV('Dr. Oumar Ndiaye')">Prendre rendez-vous</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORAIRES -->
+<section class="section services-bg fade-in" id="horaires">
+  <div class="section-label">Organisation</div>
+  <h2>Horaires & Informations pratiques</h2>
+  <p class="section-desc">Consultez nos horaires d'ouverture et nos informations de contact.</p>
+  <div class="horaires-grid">
+    <div>
+      <div class="horaires-table">
+        <div class="horaires-header">🕐 Horaires d'ouverture</div>
+        <div class="horaires-row"><span class="horaires-jour">Lundi</span><span class="horaires-heure">8h00 – 20h00</span></div>
+        <div class="horaires-row"><span class="horaires-jour">Mardi</span><span class="horaires-heure">8h00 – 20h00</span></div>
+        <div class="horaires-row"><span class="horaires-jour">Mercredi</span><span class="horaires-heure">8h00 – 20h00</span></div>
+        <div class="horaires-row"><span class="horaires-jour">Jeudi</span><span class="horaires-heure">8h00 – 20h00</span></div>
+        <div class="horaires-row"><span class="horaires-jour">Vendredi</span><span class="horaires-heure">8h00 – 20h00</span></div>
+        <div class="horaires-row"><span class="horaires-jour">Samedi</span><span class="horaires-heure">8h00 – 14h00</span></div>
+        <div class="horaires-row fermé"><span class="horaires-jour">Dimanche</span><span class="horaires-heure">Fermé</span></div>
+      </div>
+      <div class="info-box" style="margin-top:16px;">
+        <h4>📍 Adresse</h4>
+        <p>Avenue Cheikh Anta Diop, Fann Résidence<br>Dakar, Sénégal<br><br>
+        📞 +221 77 000 00 00<br>
+        📧 contact@cabinet-diallo.sn</p>
+      </div>
+    </div>
+    <div>
+      <div class="urgence-box">
+        <h3>🚨 Urgences médicales</h3>
+        <p>Notre service d'urgences est disponible 24h/24 et 7j/7. En cas d'urgence médicale, contactez-nous immédiatement ou rendez-vous directement au cabinet.</p>
+        <div class="urgence-tel">+221 77 000 00 00</div>
+        <button class="btn-urgence" style="width:100%;padding:14px;" onclick="window.location='tel:+221770000000'">📞 Appeler maintenant</button>
+      </div>
+      <div class="info-box" style="margin-top:20px;">
+        <h4>💳 Moyens de paiement acceptés</h4>
+        <p>Espèces • Orange Money • Wave • Free Money<br>Assurance maladie (IPRES, CSS, Mutuelles)<br>Virement bancaire</p>
+      </div>
+      <div class="info-box" style="margin-top:12px;">
+        <h4>🚗 Accès & Parking</h4>
+        <p>Parking gratuit disponible devant le cabinet.<br>Accessible en DDD, taxi et transport en commun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="section temoignages-bg fade-in">
+  <div class="section-label">Avis patients</div>
+  <h2>Ce que disent nos patients</h2>
+  <p class="section-desc">La confiance de nos patients est notre plus grande fierté.</p>
+  <div class="temoignages-grid">
+    <div class="temoignage-card">
+      <div class="temoignage-stars">★★★★★</div>
+      <p class="temoignage-text">"Le Dr. Diallo est un médecin exceptionnel. Il prend le temps d'écouter et d'expliquer clairement. Je recommande ce cabinet à toute ma famille."</p>
+      <div class="temoignage-author">
+        <div class="temoignage-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Patient"></div>
+        <div><div class="temoignage-name">Moussa K.</div><div class="temoignage-role">Patient depuis 5 ans</div></div>
+      </div>
+    </div>
+    <div class="temoignage-card">
+      <div class="temoignage-stars">★★★★★</div>
+      <p class="temoignage-text">"Le Dr. Mbaye suit mon enfant depuis sa naissance. Elle est très professionnelle et rassurante. Le cabinet est moderne et propre."</p>
+      <div class="temoignage-author">
+        <div class="temoignage-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="Patiente"></div>
+        <div><div class="temoignage-name">Aminata S.</div><div class="temoignage-role">Mère de famille</div></div>
+      </div>
+    </div>
+    <div class="temoignage-card">
+      <div class="temoignage-stars">★★★★★</div>
+      <p class="temoignage-text">"Excellente prise en charge pour mon problème cardiaque. Le Dr. Ndiaye est très compétent. Les rendez-vous sont respectés, pas d'attente."</p>
+      <div class="temoignage-author">
+        <div class="temoignage-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="Patient"></div>
+        <div><div class="temoignage-name">Ibrahima D.</div><div class="temoignage-role">Patient cardiologie</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RENDEZ-VOUS -->
+<section class="section fade-in" id="rdv">
+  <div class="section-label">Rendez-vous</div>
+  <h2>Prendre un rendez-vous</h2>
+  <p class="section-desc">Réservez votre consultation en ligne. Confirmation dans les 30 minutes.</p>
+  <div class="rdv-grid">
+    <div class="rdv-info">
+      <h3>Comment prendre rendez-vous ?</h3>
+      <p>Remplissez le formulaire et nous vous confirmerons votre rendez-vous par WhatsApp dans les 30 minutes. Vous pouvez aussi nous appeler directement.</p>
+      <div class="rdv-contact">
+        <div class="rdv-contact-item">
+          <div class="rdv-contact-icon">📞</div>
+          <div class="rdv-contact-text"><strong>Téléphone / WhatsApp</strong><span>+221 77 000 00 00</span></div>
+        </div>
+        <div class="rdv-contact-item">
+          <div class="rdv-contact-icon">📍</div>
+          <div class="rdv-contact-text"><strong>Adresse</strong><span>Avenue Cheikh Anta Diop, Fann — Dakar</span></div>
+        </div>
+        <div class="rdv-contact-item">
+          <div class="rdv-contact-icon">🕐</div>
+          <div class="rdv-contact-text"><strong>Horaires</strong><span>Lun–Ven : 8h–20h • Sam : 8h–14h</span></div>
+        </div>
+        <div class="rdv-contact-item">
+          <div class="rdv-contact-icon">🚨</div>
+          <div class="rdv-contact-text"><strong>Urgences 24h/24</strong><span>+221 77 000 00 00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="rdv-form">
+      <h3>📅 Formulaire de rendez-vous</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Prénom & Nom</label><input id="rdv-nom" type="text" placeholder="Moussa Diallo"></div>
+        <div class="form-group"><label>Téléphone</label><input id="rdv-tel" type="tel" placeholder="+221 77 000 00 00"></div>
+      </div>
+      <div class="form-group">
+        <label>Spécialité souhaitée</label>
+        <select id="rdv-specialite">
+          <option>Médecine Générale — 5 000 FCFA</option>
+          <option>Cardiologie — 15 000 FCFA</option>
+          <option>Neurologie — 18 000 FCFA</option>
+          <option>Pédiatrie — 8 000 FCFA</option>
+          <option>Analyses & Laboratoire — 3 000 FCFA</option>
+          <option>Dentisterie — 10 000 FCFA</option>
+          <option>Ophtalmologie — 12 000 FCFA</option>
+          <option>Gynécologie — 15 000 FCFA</option>
+          <option>Orthopédie — 16 000 FCFA</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date souhaitée</label><input id="rdv-date" type="date"></div>
+        <div class="form-group">
+          <label>Heure souhaitée</label>
+          <select id="rdv-heure">
+            <option>08h00</option><option>09h00</option><option>10h00</option>
+            <option>11h00</option><option>12h00</option><option>14h00</option>
+            <option>15h00</option><option>16h00</option><option>17h00</option>
+            <option>18h00</option><option>19h00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Motif de consultation</label><textarea id="rdv-motif" rows="3" placeholder="Décrivez brièvement vos symptômes ou le motif de votre consultation..."></textarea></div>
+      <button class="btn-bleu" style="width:100%;padding:15px;border-radius:8px;font-size:14px;" onclick="envoyerRDV()">💬 Confirmer le rendez-vous via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-icon">🏥</div>
+        <div class="footer-logo-text">Cabinet Dr. Diallo</div>
+      </div>
+      <p class="footer-desc">Cabinet médical agréé par le Ministère de la Santé du Sénégal. Médecine générale et spécialisée pour toute la famille à Dakar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Spécialités</h4>
+      <a>Médecine Générale</a>
+      <a>Cardiologie</a>
+      <a>Pédiatrie</a>
+      <a>Gynécologie</a>
+      <a>Dentisterie</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a>Av. Cheikh Anta Diop, Dakar</a>
+      <a>+221 77 000 00 00</a>
+      <a>Lun–Ven : 8h–20h</a>
+      <a>Urgences : 24h/24</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Cabinet Médical Dr. Diallo — Tous droits réservés</p>
+    <p>Cabinet agréé par le Ministère de la Santé du Sénégal</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/221770000000" class="float-wa">💬</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function prendreRDV(service) {
+    const select = document.getElementById('rdv-specialite');
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].text.toLowerCase().includes(service.toLowerCase().split(' ')[0])) {
+        select.selectedIndex = i; break;
+      }
+    }
+    document.getElementById('rdv').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function envoyerRDV() {
+    const nom = document.getElementById('rdv-nom').value.trim();
+    const tel = document.getElementById('rdv-tel').value.trim();
+    const specialite = document.getElementById('rdv-specialite').value;
+    const date = document.getElementById('rdv-date').value;
+    const heure = document.getElementById('rdv-heure').value;
+    const motif = document.getElementById('rdv-motif').value.trim();
+
+    if (!nom || !tel) { alert('Veuillez remplir votre nom et votre téléphone.'); return; }
+
+    let message = `🏥 *Demande de rendez-vous — Cabinet Dr. Diallo*\n\n`;
+    message += `👤 *Patient :* ${nom}\n`;
+    message += `📞 *Téléphone :* ${tel}\n`;
+    message += `🩺 *Spécialité :* ${specialite}\n`;
+    if (date) message += `📅 *Date souhaitée :* ${new Date(date).toLocaleDateString('fr-FR')}\n`;
+    message += `🕐 *Heure souhaitée :* ${heure}\n`;
+    if (motif) message += `💬 *Motif :* ${motif}\n`;
+    message += `\nMerci de confirmer mon rendez-vous !`;
+
+    window.open('https://wa.me/221770000000?text=' + encodeURIComponent(message), '_blank');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon Beauté Aminata — Dakar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #D4A5A5;
+      --rose-dark: #8B4A4A;
+      --rose-light: #FDF0F0;
+      --or: #C9A96E;
+      --noir: #1C1010;
+      --blanc: #FEFCFC;
+      --gris: #7A6A6A;
+      --border: rgba(212,165,165,0.3);
+      --bg2: #FDF5F5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--blanc); color: var(--noir); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 48px;
+      background: rgba(254,252,252,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo { font-family: 'Bodoni Moda', serif; font-size: 22px; font-weight: 400; letter-spacing: .05em; }
+    .nav-logo span { color: var(--rose-dark); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 13px; color: var(--gris); transition: color .2s; cursor: pointer; }
+    .nav-links a:hover { color: var(--rose-dark); }
+    .nav-cta { background: var(--rose-dark) !important; color: #fff !important; padding: 10px 24px !important; border-radius: 24px; font-weight: 500 !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px; overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 64px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--rose-light); color: var(--rose-dark);
+      font-size: 12px; padding: 6px 16px; border-radius: 20px;
+      margin-bottom: 28px; width: fit-content;
+    }
+    .hero h1 {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 60px; font-weight: 400; line-height: 1.1;
+      color: var(--noir); margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--rose-dark); }
+    .hero p { font-size: 15px; color: var(--gris); line-height: 1.8; margin-bottom: 36px; max-width: 400px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-rose { background: var(--rose-dark); color: #fff; padding: 14px 32px; border-radius: 24px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; border: none; cursor: pointer; transition: opacity .2s; }
+    .btn-rose:hover { opacity: .85; }
+    .btn-outline-rose { background: transparent; color: var(--rose-dark); padding: 14px 32px; border-radius: 24px; font-size: 14px; font-family: 'DM Sans', sans-serif; border: 1.5px solid var(--rose); cursor: pointer; transition: all .2s; }
+    .btn-outline-rose:hover { background: var(--rose-light); }
+    .hero-stats { display: flex; gap: 40px; padding-top: 36px; border-top: 0.5px solid var(--border); }
+    .stat-val { font-family: 'Bodoni Moda', serif; font-size: 28px; color: var(--rose-dark); }
+    .stat-lbl { font-size: 12px; color: var(--gris); margin-top: 2px; }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-right-badge {
+      position: absolute; bottom: 40px; left: -20px;
+      background: #fff; padding: 16px 20px; border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-right-badge .badge-icon { font-size: 28px; }
+    .badge-title { font-size: 13px; font-weight: 500; }
+    .badge-sub { font-size: 11px; color: var(--gris); }
+
+    /* SECTIONS */
+    .section { padding: 96px 48px; }
+    .section-label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--rose-dark); margin-bottom: 10px; }
+    .section h2 { font-family: 'Bodoni Moda', serif; font-size: 42px; font-weight: 400; margin-bottom: 12px; }
+    .section-desc { font-size: 15px; color: var(--gris); margin-bottom: 48px; line-height: 1.7; max-width: 560px; }
+
+    /* SERVICES */
+    .services-bg { background: var(--bg2); }
+    .cat-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+    .cat-btn { padding: 10px 24px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; border: 0.5px solid var(--border); background: transparent; color: var(--gris); border-radius: 24px; transition: all .2s; }
+    .cat-btn.active, .cat-btn:hover { background: var(--rose-dark); color: #fff; border-color: var(--rose-dark); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service-section { display: none; }
+    .service-section.active { display: grid; }
+
+    .service-card {
+      background: var(--blanc); border-radius: 16px;
+      overflow: hidden; border: 0.5px solid var(--border);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(212,165,165,0.2); }
+    .service-img { height: 240px; overflow: hidden; position: relative; }
+    .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .service-card:hover .service-img img { transform: scale(1.06); }
+    .service-badge { position: absolute; top: 12px; left: 12px; background: var(--rose-dark); color: #fff; font-size: 10px; padding: 4px 12px; border-radius: 20px; }
+    .service-badge.or { background: var(--or); color: var(--noir); }
+    .service-body { padding: 18px; }
+    .service-name { font-family: 'Bodoni Moda', serif; font-size: 18px; font-weight: 400; margin-bottom: 6px; }
+    .service-desc { font-size: 12px; color: var(--gris); line-height: 1.6; margin-bottom: 14px; }
+    .service-footer { display: flex; justify-content: space-between; align-items: center; }
+    .service-price { font-size: 16px; font-weight: 600; color: var(--rose-dark); }
+    .service-duration { font-size: 11px; color: var(--gris); }
+    .service-book { background: var(--rose-light); color: var(--rose-dark); font-size: 11px; padding: 7px 16px; border-radius: 20px; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all .2s; }
+    .service-book:hover { background: var(--rose-dark); color: #fff; }
+
+    /* GALERIE */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .gallery-img { overflow: hidden; cursor: pointer; aspect-ratio: 1; }
+    .gallery-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .gallery-img:hover img { transform: scale(1.08); }
+    .gallery-img.wide { grid-column: span 2; aspect-ratio: 2; }
+
+    /* EQUIPE */
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .team-card { text-align: center; }
+    .team-img { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: 16px; border: 3px solid var(--rose-light); }
+    .team-img img { width: 100%; height: 100%; object-fit: cover; }
+    .team-name { font-family: 'Bodoni Moda', serif; font-size: 18px; font-weight: 400; margin-bottom: 4px; }
+    .team-role { font-size: 12px; color: var(--rose-dark); margin-bottom: 6px; }
+    .team-exp { font-size: 12px; color: var(--gris); }
+
+    /* AVIS */
+    .reviews-bg { background: var(--noir); }
+    .reviews-bg h2 { color: #fff; }
+    .reviews-bg .section-desc { color: rgba(255,255,255,0.5); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review-card { background: rgba(255,255,255,0.06); border: 0.5px solid rgba(212,165,165,0.2); border-radius: 16px; padding: 24px; }
+    .review-stars { color: var(--or); font-size: 14px; margin-bottom: 14px; }
+    .review-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+    .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .review-name { font-size: 14px; font-weight: 500; color: #fff; }
+    .review-service { font-size: 11px; color: var(--rose); }
+
+    /* RESERVATION */
+    .reservation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .reservation-info h3 { font-family: 'Bodoni Moda', serif; font-size: 28px; font-weight: 400; margin-bottom: 20px; }
+    .reservation-info p { font-size: 14px; color: var(--gris); line-height: 1.8; margin-bottom: 28px; }
+    .info-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .info-icon { font-size: 20px; }
+    .info-text strong { display: block; font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+    .info-text span { font-size: 13px; color: var(--gris); }
+    .reservation-form { background: var(--bg2); border-radius: 20px; padding: 36px; border: 0.5px solid var(--border); }
+    .reservation-form h3 { font-family: 'Bodoni Moda', serif; font-size: 22px; margin-bottom: 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--rose-dark); }
+    .form-group input, .form-group select, .form-group textarea { background: var(--blanc); border: 0.5px solid var(--border); color: var(--noir); padding: 12px 16px; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; border-radius: 10px; transition: border-color .2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--rose-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* FOOTER */
+    footer { background: var(--noir); padding: 40px 48px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 0.5px solid rgba(255,255,255,0.1); }
+    .footer-logo { font-family: 'Bodoni Moda', serif; font-size: 22px; color: #fff; margin-bottom: 12px; }
+    .footer-logo span { color: var(--rose); }
+    .footer-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7; }
+    .footer-col h4 { font-size: 13px; font-weight: 500; color: #fff; margin-bottom: 16px; letter-spacing: .05em; }
+    .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 10px; transition: color .2s; cursor: pointer; }
+    .footer-col a:hover { color: var(--rose); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .social-links { display: flex; gap: 16px; }
+    .social-link { width: 36px; height: 36px; border-radius: 50%; border: 0.5px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: all .2s; }
+    .social-link:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+
+    .float-wa { position: fixed; bottom: 28px; right: 28px; background: #25D366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 1000; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .2s; }
+    .float-wa:hover { transform: scale(1.1); }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 350px; }
+      .hero-left { padding: 40px 24px; }
+      .hero h1 { font-size: 42px; }
+      .section { padding: 64px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-img.wide { grid-column: span 1; aspect-ratio: 1; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .reservation-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; gap: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Salon <span>Aminata</span></div>
+  <div class="nav-links">
+    <a onclick="showService('tous')">Services</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#equipe">Équipe</a>
+    <a href="#reservation" class="nav-cta">Réserver</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">💅 Salon de beauté — Dakar 🇸🇳</div>
+    <h1>Révélez votre<br><em>beauté naturelle</em></h1>
+    <p>Spécialistes des tresses africaines, soins capillaires et maquillage. Un espace dédié à votre bien-être et à votre beauté.</p>
+    <div class="hero-btns">
+      <button class="btn-rose" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Prendre rendez-vous</button>
+      <button class="btn-outline-rose" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Voir les services</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">8+</div><div class="stat-lbl">Ans d'expérience</div></div>
+      <div><div class="stat-val">500+</div><div class="stat-lbl">Clientes satisfaites</div></div>
+      <div><div class="stat-val">4.9★</div><div class="stat-lbl">Note moyenne</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Salon Aminata">
+    <div class="hero-right-badge">
+      <div class="badge-icon">✨</div>
+      <div>
+        <div class="badge-title">Produits naturels</div>
+        <div class="badge-sub">100% sans produits chimiques</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-bg fade-in" id="services">
+  <div class="section-label">Nos prestations</div>
+  <h2>Nos services beauté</h2>
+  <p class="section-desc">Du soin capillaire au maquillage, nous prenons soin de vous de la tête aux pieds.</p>
+
+  <div class="cat-nav">
+    <button class="cat-btn active" onclick="showService('tous')">Tous</button>
+    <button class="cat-btn" onclick="showService('tresses')">Tresses & Coiffures</button>
+    <button class="cat-btn" onclick="showService('soins')">Soins capillaires</button>
+    <button class="cat-btn" onclick="showService('maquillage')">Maquillage</button>
+    <button class="cat-btn" onclick="showService('ongles')">Ongles & Pieds</button>
+  </div>
+
+  <!-- TOUS -->
+  <div class="services-grid service-section active" id="service-tous">
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1611604548018-d56bbd85d681?w=500&q=80" alt="Tresses Box Braids">
+        <div class="service-badge or">Populaire</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Box Braids</div>
+        <div class="service-desc">Tresses individuelles longues et volumineuses, style moderne et tendance.</div>
+        <div class="service-footer">
+          <div><div class="service-price">15 000 FCFA</div><div class="service-duration">⏱ 4-6 heures</div></div>
+          <button class="service-book" onclick="reserverService('Box Braids', '15 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500&q=80" alt="Soin Capillaire">
+        <div class="service-badge">Soin</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Soin Hydratant Profond</div>
+        <div class="service-desc">Traitement nourrissant intense pour cheveux secs et abîmés. Avec masque au karité.</div>
+        <div class="service-footer">
+          <div><div class="service-price">8 000 FCFA</div><div class="service-duration">⏱ 1h30</div></div>
+          <button class="service-book" onclick="reserverService('Soin Hydratant Profond', '8 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=500&q=80" alt="Maquillage">
+        <div class="service-badge">Maquillage</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Maquillage Événement</div>
+        <div class="service-desc">Maquillage complet pour mariage, baptême, soirée. Longue tenue garantie.</div>
+        <div class="service-footer">
+          <div><div class="service-price">20 000 FCFA</div><div class="service-duration">⏱ 1h30</div></div>
+          <button class="service-book" onclick="reserverService('Maquillage Événement', '20 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Manucure">
+        <div class="service-badge or">Tendance</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Pose d'Ongles Gel</div>
+        <div class="service-desc">Pose complète d'ongles en gel avec motifs et décorations personnalisées.</div>
+        <div class="service-footer">
+          <div><div class="service-price">10 000 FCFA</div><div class="service-duration">⏱ 2 heures</div></div>
+          <button class="service-book" onclick="reserverService('Pose d\'Ongles Gel', '10 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500&q=80" alt="Twist">
+        <div class="service-badge">Coiffure</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Twist & Locks</div>
+        <div class="service-desc">Twist naturels ou dreadlocks pour un look authentique et durable.</div>
+        <div class="service-footer">
+          <div><div class="service-price">12 000 FCFA</div><div class="service-duration">⏱ 3-4 heures</div></div>
+          <button class="service-book" onclick="reserverService('Twist & Locks', '12 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500&q=80" alt="Pédicure">
+        <div class="service-badge">Soin</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Pédicure Complète</div>
+        <div class="service-desc">Soin complet des pieds avec bain, gommage, hydratation et vernis.</div>
+        <div class="service-footer">
+          <div><div class="service-price">6 000 FCFA</div><div class="service-duration">⏱ 1 heure</div></div>
+          <button class="service-book" onclick="reserverService('Pédicure Complète', '6 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRESSES -->
+  <div class="services-grid service-section" id="service-tresses">
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1611604548018-d56bbd85d681?w=500&q=80" alt="Box Braids">
+        <div class="service-badge or">Populaire</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Box Braids</div>
+        <div class="service-desc">Tresses individuelles longues et volumineuses, style moderne et tendance.</div>
+        <div class="service-footer">
+          <div><div class="service-price">15 000 FCFA</div><div class="service-duration">⏱ 4-6 heures</div></div>
+          <button class="service-book" onclick="reserverService('Box Braids', '15 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500&q=80" alt="Twist">
+        <div class="service-badge">Naturel</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Twist & Locks</div>
+        <div class="service-desc">Twist naturels ou dreadlocks pour un look authentique et durable.</div>
+        <div class="service-footer">
+          <div><div class="service-price">12 000 FCFA</div><div class="service-duration">⏱ 3-4 heures</div></div>
+          <button class="service-book" onclick="reserverService('Twist & Locks', '12 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=500&q=80" alt="Cornrows">
+        <div class="service-badge">Classique</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Cornrows</div>
+        <div class="service-desc">Tresses plaquées au crâne avec designs géométriques personnalisés.</div>
+        <div class="service-footer">
+          <div><div class="service-price">8 000 FCFA</div><div class="service-duration">⏱ 2-3 heures</div></div>
+          <button class="service-book" onclick="reserverService('Cornrows', '8 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=80" alt="Vanille">
+        <div class="service-badge or">Tendance</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Vanille (Knotless)</div>
+        <div class="service-desc">Tresses knotless légères et naturelles, sans nœuds à la racine.</div>
+        <div class="service-footer">
+          <div><div class="service-price">18 000 FCFA</div><div class="service-duration">⏱ 5-7 heures</div></div>
+          <button class="service-book" onclick="reserverService('Vanille Knotless', '18 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=500&q=80" alt="Crochet">
+        <div class="service-badge">Rapide</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Crochet Braids</div>
+        <div class="service-desc">Tresses au crochet volumineuses, pose rapide et résultat spectaculaire.</div>
+        <div class="service-footer">
+          <div><div class="service-price">10 000 FCFA</div><div class="service-duration">⏱ 2-3 heures</div></div>
+          <button class="service-book" onclick="reserverService('Crochet Braids', '10 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500&q=80" alt="Coiffure Soirée">
+        <div class="service-badge">Événement</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Coiffure Soirée</div>
+        <div class="service-desc">Mise en plis, chignon ou coiffure élaborée pour vos événements spéciaux.</div>
+        <div class="service-footer">
+          <div><div class="service-price">12 000 FCFA</div><div class="service-duration">⏱ 2 heures</div></div>
+          <button class="service-book" onclick="reserverService('Coiffure Soirée', '12 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOINS -->
+  <div class="services-grid service-section" id="service-soins">
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500&q=80" alt="Soin Hydratant">
+        <div class="service-badge or">Bestseller</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Soin Hydratant Profond</div>
+        <div class="service-desc">Traitement nourrissant intense pour cheveux secs et abîmés.</div>
+        <div class="service-footer">
+          <div><div class="service-price">8 000 FCFA</div><div class="service-duration">⏱ 1h30</div></div>
+          <button class="service-book" onclick="reserverService('Soin Hydratant Profond', '8 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=500&q=80" alt="Lissage">
+        <div class="service-badge">Lissage</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Lissage Brésilien</div>
+        <div class="service-desc">Lissage kératine longue durée pour des cheveux lisses et brillants.</div>
+        <div class="service-footer">
+          <div><div class="service-price">25 000 FCFA</div><div class="service-duration">⏱ 3 heures</div></div>
+          <button class="service-book" onclick="reserverService('Lissage Brésilien', '25 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=500&q=80" alt="Coloration">
+        <div class="service-badge or">Tendance</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Coloration</div>
+        <div class="service-desc">Coloration complète ou mèches avec produits de qualité professionnelle.</div>
+        <div class="service-footer">
+          <div><div class="service-price">15 000 FCFA</div><div class="service-duration">⏱ 2 heures</div></div>
+          <button class="service-book" onclick="reserverService('Coloration', '15 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1500840216050-6ffa99d75160?w=500&q=80" alt="Lavage">
+      </div>
+      <div class="service-body">
+        <div class="service-name">Lavage & Brushing</div>
+        <div class="service-desc">Shampoing + après-shampoing + séchage professionnel et coiffage.</div>
+        <div class="service-footer">
+          <div><div class="service-price">5 000 FCFA</div><div class="service-duration">⏱ 1 heure</div></div>
+          <button class="service-book" onclick="reserverService('Lavage & Brushing', '5 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1534777410147-084a460870fc?w=500&q=80" alt="Coupe">
+        <div class="service-badge">Coupe</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Coupe & Coiffage</div>
+        <div class="service-desc">Coupe personnalisée selon votre morphologie et vos envies.</div>
+        <div class="service-footer">
+          <div><div class="service-price">7 000 FCFA</div><div class="service-duration">⏱ 1h30</div></div>
+          <button class="service-book" onclick="reserverService('Coupe & Coiffage', '7 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=80" alt="Soin Cuir Chevelu">
+        <div class="service-badge or">Nouveau</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Soin Cuir Chevelu</div>
+        <div class="service-desc">Traitement anti-pelliculaire et massage du cuir chevelu aux huiles essentielles.</div>
+        <div class="service-footer">
+          <div><div class="service-price">10 000 FCFA</div><div class="service-duration">⏱ 1 heure</div></div>
+          <button class="service-book" onclick="reserverService('Soin Cuir Chevelu', '10 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAQUILLAGE -->
+  <div class="services-grid service-section" id="service-maquillage">
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=500&q=80" alt="Maquillage Événement">
+        <div class="service-badge or">Premium</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Maquillage Événement</div>
+        <div class="service-desc">Maquillage complet pour mariage, baptême, soirée. Longue tenue garantie.</div>
+        <div class="service-footer">
+          <div><div class="service-price">20 000 FCFA</div><div class="service-duration">⏱ 1h30</div></div>
+          <button class="service-book" onclick="reserverService('Maquillage Événement', '20 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500&q=80" alt="Maquillage Naturel">
+        <div class="service-badge">Naturel</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Maquillage Naturel</div>
+        <div class="service-desc">Look frais et naturel pour le quotidien, mise en valeur discrète.</div>
+        <div class="service-footer">
+          <div><div class="service-price">10 000 FCFA</div><div class="service-duration">⏱ 45 min</div></div>
+          <button class="service-book" onclick="reserverService('Maquillage Naturel', '10 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=80" alt="Maquillage Mariée">
+        <div class="service-badge or">Spécial Mariée</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Pack Mariée Complet</div>
+        <div class="service-desc">Maquillage + coiffure + essai inclus pour votre jour J parfait.</div>
+        <div class="service-footer">
+          <div><div class="service-price">50 000 FCFA</div><div class="service-duration">⏱ 3 heures</div></div>
+          <button class="service-book" onclick="reserverService('Pack Mariée Complet', '50 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=80" alt="Sourcils">
+        <div class="service-badge">Soin</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Design Sourcils</div>
+        <div class="service-desc">Épilation et mise en forme des sourcils pour un regard sublimé.</div>
+        <div class="service-footer">
+          <div><div class="service-price">3 000 FCFA</div><div class="service-duration">⏱ 30 min</div></div>
+          <button class="service-book" onclick="reserverService('Design Sourcils', '3 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Faux Cils">
+        <div class="service-badge or">Tendance</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Pose Faux Cils</div>
+        <div class="service-desc">Pose de faux cils volumisants pour un regard intense et séducteur.</div>
+        <div class="service-footer">
+          <div><div class="service-price">5 000 FCFA</div><div class="service-duration">⏱ 45 min</div></div>
+          <button class="service-book" onclick="reserverService('Pose Faux Cils', '5 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500&q=80" alt="Soin Visage">
+        <div class="service-badge">Soin</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Soin du Visage</div>
+        <div class="service-desc">Nettoyage en profondeur, gommage et masque hydratant pour un teint éclatant.</div>
+        <div class="service-footer">
+          <div><div class="service-price">12 000 FCFA</div><div class="service-duration">⏱ 1 heure</div></div>
+          <button class="service-book" onclick="reserverService('Soin du Visage', '12 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONGLES -->
+  <div class="services-grid service-section" id="service-ongles">
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Ongles Gel">
+        <div class="service-badge or">Populaire</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Pose d'Ongles Gel</div>
+        <div class="service-desc">Pose complète d'ongles en gel avec motifs et décorations personnalisées.</div>
+        <div class="service-footer">
+          <div><div class="service-price">10 000 FCFA</div><div class="service-duration">⏱ 2 heures</div></div>
+          <button class="service-book" onclick="reserverService('Pose d\'Ongles Gel', '10 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Manucure">
+        <div class="service-badge">Classique</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Manucure Complète</div>
+        <div class="service-desc">Soin complet des mains, cuticules et vernis couleur au choix.</div>
+        <div class="service-footer">
+          <div><div class="service-price">5 000 FCFA</div><div class="service-duration">⏱ 1 heure</div></div>
+          <button class="service-book" onclick="reserverService('Manucure Complète', '5 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500&q=80" alt="Pédicure">
+        <div class="service-badge">Soin</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Pédicure Complète</div>
+        <div class="service-desc">Bain de pieds, gommage, hydratation et vernis longue tenue.</div>
+        <div class="service-footer">
+          <div><div class="service-price">6 000 FCFA</div><div class="service-duration">⏱ 1 heure</div></div>
+          <button class="service-book" onclick="reserverService('Pédicure Complète', '6 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Nail Art">
+        <div class="service-badge or">Art</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Nail Art Personnalisé</div>
+        <div class="service-desc">Designs uniques, paillettes, strass et motifs sur mesure.</div>
+        <div class="service-footer">
+          <div><div class="service-price">3 000 FCFA</div><div class="service-duration">⏱ 30 min</div></div>
+          <button class="service-book" onclick="reserverService('Nail Art Personnalisé', '3 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Retrait Gel">
+        <div class="service-badge">Retrait</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Retrait Gel/Acrylique</div>
+        <div class="service-desc">Retrait délicat des ongles sans abîmer vos ongles naturels.</div>
+        <div class="service-footer">
+          <div><div class="service-price">3 000 FCFA</div><div class="service-duration">⏱ 45 min</div></div>
+          <button class="service-book" onclick="reserverService('Retrait Gel/Acrylique', '3 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Duo Mains Pieds">
+        <div class="service-badge or">Duo</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Pack Duo Mains & Pieds</div>
+        <div class="service-desc">Manucure + pédicure complètes pour des mains et pieds parfaits.</div>
+        <div class="service-footer">
+          <div><div class="service-price">9 000 FCFA</div><div class="service-duration">⏱ 1h45</div></div>
+          <button class="service-book" onclick="reserverService('Pack Duo Mains & Pieds', '9 000 FCFA')">Réserver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="section fade-in" id="galerie">
+  <div class="section-label">Nos réalisations</div>
+  <h2>La galerie du salon</h2>
+  <p class="section-desc">Découvrez nos plus belles réalisations et laissez-vous inspirer.</p>
+  <div class="gallery-grid">
+    <div class="gallery-img wide"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Salon intérieur"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1611604548018-d56bbd85d681?w=400&q=80" alt="Box Braids"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=80" alt="Twist"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&q=80" alt="Maquillage"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="Ongles"></div>
+    <div class="gallery-img wide"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=800&q=80" alt="Soin capillaire"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400&q=80" alt="Pédicure"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=80" alt="Coiffure"></div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section class="section fade-in" style="background: var(--bg2);" id="equipe">
+  <div class="section-label">Notre équipe</div>
+  <h2>Des expertes à votre service</h2>
+  <p class="section-desc">Notre équipe de professionnelles passionnées est là pour sublimer votre beauté.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=300&q=80" alt="Aminata"></div>
+      <div class="team-name">Aminata Diallo</div>
+      <div class="team-role">Fondatrice & Coiffeuse</div>
+      <div class="team-exp">15 ans d'expérience</div>
+    </div>
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=300&q=80" alt="Fatou"></div>
+      <div class="team-name">Fatou Sow</div>
+      <div class="team-role">Maquilleuse Pro</div>
+      <div class="team-exp">8 ans d'expérience</div>
+    </div>
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=300&q=80" alt="Mariama"></div>
+      <div class="team-name">Mariama Ba</div>
+      <div class="team-role">Spécialiste Ongles</div>
+      <div class="team-exp">5 ans d'expérience</div>
+    </div>
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=80" alt="Rokhaya"></div>
+      <div class="team-name">Rokhaya Ndiaye</div>
+      <div class="team-role">Coiffeuse & Tresseuse</div>
+      <div class="team-exp">6 ans d'expérience</div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="section reviews-bg fade-in">
+  <div class="section-label">Témoignages</div>
+  <h2>Ce que disent nos clientes</h2>
+  <p class="section-desc">La satisfaction de nos clientes est notre plus belle récompense.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Le meilleur salon de Dakar ! Mes box braids sont parfaites, l'équipe est super professionnelle et accueillante."</p>
+      <div class="review-author">
+        <div class="review-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="Cliente"></div>
+        <div><div class="review-name">Aïssatou M.</div><div class="review-service">Box Braids</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Aminata a fait un travail magnifique pour mon mariage. Maquillage et coiffure parfaits, je me suis sentie belle !"</p>
+      <div class="review-author">
+        <div class="review-avatar"><img src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=80&q=80" alt="Cliente"></div>
+        <div><div class="review-name">Ndéye F.</div><div class="review-service">Pack Mariée</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Mes ongles sont sublimes ! Mariama est une vraie artiste. Je recommande le salon à toutes mes amies."</p>
+      <div class="review-author">
+        <div class="review-avatar"><img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&q=80" alt="Cliente"></div>
+        <div><div class="review-name">Khadijatou D.</div><div class="review-service">Nail Art</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section class="section fade-in" id="reservation">
+  <div class="section-label">Rendez-vous</div>
+  <h2>Réservez votre séance</h2>
+  <p class="section-desc">Prenez rendez-vous en ligne ou contactez-nous directement par WhatsApp.</p>
+  <div class="reservation-grid">
+    <div class="reservation-info">
+      <h3>Informations pratiques</h3>
+      <p>Nous vous accueillons du lundi au samedi dans notre salon au cœur de Dakar. Réservation recommandée pour les services longs.</p>
+      <div class="info-item"><span class="info-icon">📍</span><div class="info-text"><strong>Adresse</strong><span>Rue 22, Médina — Dakar, Sénégal</span></div></div>
+      <div class="info-item"><span class="info-icon">📞</span><div class="info-text"><strong>Téléphone / WhatsApp</strong><span>+221 77 000 00 00</span></div></div>
+      <div class="info-item"><span class="info-icon">🕐</span><div class="info-text"><strong>Horaires</strong><span>Lun–Sam : 8h00 – 20h00</span></div></div>
+      <div class="info-item"><span class="info-icon">📧</span><div class="info-text"><strong>Email</strong><span>contact@salonaminata.sn</span></div></div>
+    </div>
+    <div class="reservation-form">
+      <h3>Formulaire de réservation</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Votre nom</label><input id="rdv-nom" type="text" placeholder="Aminata Diallo"></div>
+        <div class="form-group"><label>Téléphone</label><input id="rdv-tel" type="tel" placeholder="+221 77 000 00 00"></div>
+      </div>
+      <div class="form-group">
+        <label>Service souhaité</label>
+        <select id="rdv-service">
+          <option>Box Braids — 15 000 FCFA</option>
+          <option>Twist & Locks — 12 000 FCFA</option>
+          <option>Soin Hydratant — 8 000 FCFA</option>
+          <option>Maquillage Événement — 20 000 FCFA</option>
+          <option>Pack Mariée — 50 000 FCFA</option>
+          <option>Pose Ongles Gel — 10 000 FCFA</option>
+          <option>Pédicure Complète — 6 000 FCFA</option>
+          <option>Autre service</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date souhaitée</label><input id="rdv-date" type="date"></div>
+        <div class="form-group"><label>Heure souhaitée</label>
+          <select id="rdv-heure">
+            <option>08h00</option><option>09h00</option><option>10h00</option>
+            <option>11h00</option><option>12h00</option><option>13h00</option>
+            <option>14h00</option><option>15h00</option><option>16h00</option>
+            <option>17h00</option><option>18h00</option><option>19h00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Message (optionnel)</label><textarea id="rdv-msg" rows="3" placeholder="Précisions sur votre demande..."></textarea></div>
+      <button class="btn-rose" style="width:100%; padding:16px; border-radius:12px;" onclick="reserverRDV()">💅 Réserver par WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Salon <span>Aminata</span></div>
+      <p class="footer-desc">Votre espace beauté au cœur de Dakar. Tresses, soins capillaires, maquillage et ongles — tout pour sublimer votre beauté naturelle.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a>Tresses & Coiffures</a>
+      <a>Soins Capillaires</a>
+      <a>Maquillage</a>
+      <a>Ongles & Pieds</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a>Rue 22, Médina — Dakar</a>
+      <a>+221 77 000 00 00</a>
+      <a>Lun–Sam : 8h–20h</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Salon Beauté Aminata — Tous droits réservés</p>
+    <div class="social-links">
+      <div class="social-link">📘</div>
+      <div class="social-link">📸</div>
+      <div class="social-link">💬</div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/221770000000" class="float-wa" title="WhatsApp">💬</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function showService(cat) {
+    document.querySelectorAll('.service-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('service-' + cat).classList.add('active');
+    const labels = { tous: 'Tous', tresses: 'Tresses & Coiffures', soins: 'Soins capillaires', maquillage: 'Maquillage', ongles: 'Ongles & Pieds' };
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      if (b.textContent === labels[cat]) b.classList.add('active');
+    });
+    document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function reserverService(service, prix) {
+    document.getElementById('rdv-service').value = service + ' — ' + prix;
+    document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function reserverRDV() {
+    const nom = document.getElementById('rdv-nom').value.trim();
+    const tel = document.getElementById('rdv-tel').value.trim();
+    const service = document.getElementById('rdv-service').value;
+    const date = document.getElementById('rdv-date').value;
+    const heure = document.getElementById('rdv-heure').value;
+    const msg = document.getElementById('rdv-msg').value.trim();
+
+    if (!nom || !tel) {
+      alert('Veuillez remplir votre nom et votre téléphone.');
+      return;
+    }
+
+    let message = `💅 *Demande de rendez-vous — Salon Aminata*\n\n`;
+    message += `👤 *Nom :* ${nom}\n`;
+    message += `📞 *Téléphone :* ${tel}\n`;
+    message += `✂️ *Service :* ${service}\n`;
+    if (date) message += `📅 *Date :* ${new Date(date).toLocaleDateString('fr-FR')}\n`;
+    message += `🕐 *Heure :* ${heure}\n`;
+    if (msg) message += `💬 *Message :* ${msg}\n`;
+    message += `\nMerci de confirmer mon rendez-vous !`;
+
+    window.open('https://wa.me/221770000000?text=' + encodeURIComponent(message), '_blank');
+  }
+</script>
+
+</body>
+</html>

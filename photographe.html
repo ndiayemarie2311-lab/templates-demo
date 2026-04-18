@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamine Photographe — Dakar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Cormorant:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir: #0A0A0A;
+      --blanc: #F5F5F0;
+      --or: #C9A96E;
+      --gris: #888;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--noir); color: var(--blanc); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 48px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px; letter-spacing: .15em; color: var(--blanc);
+    }
+    .nav-logo span { color: var(--or); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); transition: color .2s; cursor: pointer; }
+    .nav-links a:hover { color: var(--blanc); }
+    .nav-cta {
+      border: 0.5px solid var(--or) !important; color: var(--or) !important;
+      padding: 9px 22px !important; font-size: 12px !important;
+      transition: all .2s !important;
+    }
+    .nav-cta:hover { background: var(--or) !important; color: var(--noir) !important; }
+
+    /* HERO */
+    .hero {
+      height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.3) 50%, transparent 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 0 48px 64px; width: 100%; }
+    .hero-label { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--or); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .hero-label::before { content: ''; width: 40px; height: 0.5px; background: var(--or); }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 110px; letter-spacing: .02em; line-height: .95;
+      color: var(--blanc); margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--or); }
+    .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+    .hero-desc { font-size: 15px; color: rgba(245,245,240,0.6); max-width: 380px; line-height: 1.7; font-weight: 300; }
+    .hero-btns { display: flex; gap: 12px; }
+    .btn-or { background: var(--or); color: var(--noir); padding: 14px 32px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; font-weight: 500; border: none; cursor: pointer; transition: opacity .2s; }
+    .btn-or:hover { opacity: .85; }
+    .btn-ghost { background: transparent; color: var(--blanc); padding: 14px 32px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; border: 0.5px solid rgba(255,255,255,0.3); cursor: pointer; transition: all .2s; }
+    .btn-ghost:hover { border-color: var(--or); color: var(--or); }
+    .hero-scroll { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; }
+    .hero-scroll-text { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); writing-mode: vertical-rl; }
+    .hero-scroll-line { width: 0.5px; height: 60px; background: linear-gradient(to bottom, var(--or), transparent); }
+
+    /* SECTIONS */
+    .section { padding: 96px 48px; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+    .section-label { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--or); margin-bottom: 10px; }
+    .section h2 { font-family: 'Bebas Neue', sans-serif; font-size: 64px; letter-spacing: .02em; line-height: 1; color: var(--blanc); }
+    .section-link { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--or); cursor: pointer; border-bottom: 0.5px solid var(--or); padding-bottom: 2px; }
+
+    /* GALERIE */
+    .galerie-bg { background: #0F0F0F; }
+
+    .cat-nav { display: flex; gap: 4px; margin-bottom: 40px; flex-wrap: wrap; }
+    .cat-btn { padding: 9px 20px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; border: 0.5px solid rgba(255,255,255,0.1); background: transparent; color: var(--gris); transition: all .2s; }
+    .cat-btn.active, .cat-btn:hover { background: var(--or); color: var(--noir); border-color: var(--or); }
+
+    .galerie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .galerie-section { display: none; }
+    .galerie-section.active { display: grid; }
+
+    .galerie-item { overflow: hidden; cursor: pointer; position: relative; }
+    .galerie-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; display: block; }
+    .galerie-item:hover img { transform: scale(1.06); }
+    .galerie-item.tall { grid-row: span 2; }
+    .galerie-item.wide { grid-column: span 2; }
+    .galerie-item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(10,10,10,0.6);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 20px; opacity: 0; transition: opacity .3s;
+    }
+    .galerie-item:hover .galerie-item-overlay { opacity: 1; }
+    .galerie-item-title { font-size: 14px; font-weight: 500; color: #fff; }
+    .galerie-item-cat { font-size: 11px; color: var(--or); letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .service-card {
+      position: relative; overflow: hidden; cursor: pointer;
+      aspect-ratio: 4/3;
+    }
+    .service-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .service-card:hover img { transform: scale(1.06); }
+    .service-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 100%);
+      padding: 32px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .service-tag { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--or); margin-bottom: 8px; }
+    .service-name { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--blanc); margin-bottom: 6px; }
+    .service-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 16px; font-weight: 300; max-width: 340px; }
+    .service-price { font-size: 20px; font-weight: 500; color: var(--or); }
+    .service-btn { position: absolute; top: 24px; right: 24px; background: var(--or); color: var(--noir); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 18px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; opacity: 0; transition: opacity .3s; }
+    .service-card:hover .service-btn { opacity: 1; }
+
+    /* À PROPOS */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .about-img { height: 600px; overflow: hidden; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-content { padding: 64px; display: flex; flex-direction: column; justify-content: center; background: #111; }
+    .about-content .section-label { margin-bottom: 10px; }
+    .about-content h2 { font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; margin-bottom: 24px; }
+    .about-content p { font-size: 15px; color: rgba(245,245,240,0.6); line-height: 1.9; margin-bottom: 20px; font-weight: 300; }
+    .about-stats { display: flex; gap: 40px; margin-top: 32px; padding-top: 32px; border-top: 0.5px solid var(--border); }
+    .about-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--or); }
+    .about-stat-lbl { font-size: 11px; color: var(--gris); letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+
+    /* TARIFS */
+    .tarifs-bg { background: #0F0F0F; }
+    .tarifs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+    .tarif-card { background: #0F0F0F; padding: 40px 32px; }
+    .tarif-card.featured { background: var(--or); }
+    .tarif-card.featured * { color: var(--noir) !important; }
+    .tarif-tag { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--or); margin-bottom: 16px; display: block; }
+    .tarif-card.featured .tarif-tag { color: rgba(10,10,10,0.6); }
+    .tarif-name { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--blanc); margin-bottom: 8px; }
+    .tarif-price { font-size: 40px; font-weight: 700; color: var(--or); margin: 16px 0 8px; }
+    .tarif-desc { font-size: 13px; color: var(--gris); line-height: 1.6; margin-bottom: 28px; font-weight: 300; }
+    .tarif-features { list-style: none; margin-bottom: 32px; }
+    .tarif-features li { font-size: 13px; color: rgba(245,245,240,0.7); padding: 9px 0; border-bottom: 0.5px solid var(--border); display: flex; gap: 10px; font-weight: 300; }
+    .tarif-card.featured .tarif-features li { border-color: rgba(10,10,10,0.15); color: rgba(10,10,10,0.8); }
+    .tarif-check { color: var(--or); font-weight: 700; }
+    .tarif-card.featured .tarif-check { color: var(--noir); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .contact-img { height: 560px; overflow: hidden; position: relative; }
+    .contact-img img { width: 100%; height: 100%; object-fit: cover; }
+    .contact-img-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0.4); }
+    .contact-form-wrap { background: #111; padding: 64px; display: flex; flex-direction: column; justify-content: center; }
+    .contact-form-wrap h2 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; margin-bottom: 10px; }
+    .contact-form-wrap p { font-size: 14px; color: var(--gris); margin-bottom: 32px; font-weight: 300; line-height: 1.7; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--or); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.04); border: 0.5px solid rgba(255,255,255,0.1);
+      color: var(--blanc); padding: 13px 16px; font-size: 14px;
+      font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s; font-weight: 300;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--or); }
+    .form-group select option { background: #111; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* FOOTER */
+    footer { background: #050505; padding: 40px 48px; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: .1em; color: var(--blanc); }
+    .footer-logo span { color: var(--or); }
+    footer p { font-size: 12px; color: var(--gris); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); transition: color .2s; cursor: pointer; }
+    .footer-links a:hover { color: var(--or); }
+
+    .float-wa { position: fixed; bottom: 28px; right: 28px; background: #25D366; color: #fff; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 1000; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .2s; }
+    .float-wa:hover { transform: scale(1.1); }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero h1 { font-size: 60px; }
+      .hero-content { padding: 0 24px 48px; }
+      .hero-bottom { flex-direction: column; gap: 20px; align-items: flex-start; }
+      .hero-scroll { display: none; }
+      .section { padding: 64px 24px; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; }
+      .galerie-item.tall { grid-row: span 1; }
+      .galerie-item.wide { grid-column: span 1; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img { height: 300px; }
+      .about-content { padding: 40px 24px; }
+      .tarifs-grid { grid-template-columns: 1fr; gap: 2px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-img { height: 300px; }
+      .contact-form-wrap { padding: 40px 24px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lamine<span>.</span>Photo</div>
+  <div class="nav-links">
+    <a onclick="showGalerie('tous')">Galerie</a>
+    <a href="#services">Services</a>
+    <a href="#about">À propos</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#contact" class="nav-cta">Réserver</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photographe'" alt="Photographe Dakar">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-text">Défiler</div>
+    <div class="hero-scroll-line"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-label">Photographe professionnel — Dakar 🇸🇳</div>
+    <h1>Capturer<br>vos plus<br>beaux <span>instants</span></h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">Mariages, portraits, événements et photographie commerciale. Chaque image raconte une histoire unique.</p>
+      <div class="hero-btns">
+        <button class="btn-or" onclick="document.getElementById('galerie').scrollIntoView({behavior:'smooth'})">Voir la galerie</button>
+        <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Me contacter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="section galerie-bg fade-in" id="galerie">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Portfolio</div>
+      <h2>Ma galerie</h2>
+    </div>
+  </div>
+
+  <div class="cat-nav">
+    <button class="cat-btn active" onclick="showGalerie('tous')">Tous</button>
+    <button class="cat-btn" onclick="showGalerie('mariage')">Mariages</button>
+    <button class="cat-btn" onclick="showGalerie('portrait')">Portraits</button>
+    <button class="cat-btn" onclick="showGalerie('evenement')">Événements</button>
+    <button class="cat-btn" onclick="showGalerie('commercial')">Commercial</button>
+  </div>
+
+  <!-- TOUS -->
+  <div class="galerie-grid galerie-section active" id="galerie-tous" style="grid-template-rows: 280px 280px 280px;">
+    <div class="galerie-item tall">
+      <img src="https://images.unsplash.com/photo-1519741497674-4f8b1cb51af8?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mariage'" alt="Mariage">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Cérémonie de mariage</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait studio</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Evenement'" alt="Événement">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Conférence d'entreprise</div><div class="galerie-item-cat">Événement</div></div>
+    </div>
+    <div class="galerie-item wide">
+      <img src="https://images.unsplash.com/photo-1519741497674-4f8b1cb51af8?w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mariage'" alt="Mariage plage">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Mariage sur la plage</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait homme">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait professionnel</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+    <div class="galerie-item tall">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mode'" alt="Mode">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Shooting mode</div><div class="galerie-item-cat">Commercial</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1478720568477-152d9b8d4e04?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photo'" alt="Baptême">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Cérémonie de baptême</div><div class="galerie-item-cat">Événement</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait femme">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait artistique</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+  </div>
+
+  <!-- MARIAGE -->
+  <div class="galerie-grid galerie-section" id="galerie-mariage" style="grid-template-rows: 300px 300px;">
+    <div class="galerie-item tall">
+      <img src="https://images.unsplash.com/photo-1519741497674-4f8b1cb51af8?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mariage'" alt="Mariage">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Cérémonie de mariage</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1519741497674-4f8b1cb51af8?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mariage'" alt="Couple">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Séance couple</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1518895312237-a9e23508077d?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mariage'" alt="Bouquet">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Détails du mariage</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photo'" alt="Réception">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Réception mariage</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+    <div class="galerie-item wide">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photo'" alt="Couple plage">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Séance romantique</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photo'" alt="Danse">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Première danse</div><div class="galerie-item-cat">Mariage</div></div>
+    </div>
+  </div>
+
+  <!-- PORTRAITS -->
+  <div class="galerie-grid galerie-section" id="galerie-portrait" style="grid-template-rows: 320px 320px;">
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait studio</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait homme">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait professionnel</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait femme">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait artistique</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait naturel">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait naturel</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait mode">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Portrait mode</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait artistique">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Shooting beauté</div><div class="galerie-item-cat">Portrait</div></div>
+    </div>
+  </div>
+
+  <!-- ÉVÉNEMENTS -->
+  <div class="galerie-grid galerie-section" id="galerie-evenement" style="grid-template-rows: 300px 300px;">
+    <div class="galerie-item wide">
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Evenement'" alt="Conférence">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Conférence d'entreprise</div><div class="galerie-item-cat">Événement</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1478720568477-152d9b8d4e04?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photo'" alt="Baptême">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Cérémonie de baptême</div><div class="galerie-item-cat">Événement</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Concert'" alt="Concert">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Concert & spectacle</div><div class="galerie-item-cat">Événement</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photo'" alt="Anniversaire">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Fête d'anniversaire</div><div class="galerie-item-cat">Événement</div></div>
+    </div>
+    <div class="galerie-item wide">
+      <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Corporate'" alt="Corporate">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Événement corporate</div><div class="galerie-item-cat">Événement</div></div>
+    </div>
+  </div>
+
+  <!-- COMMERCIAL -->
+  <div class="galerie-grid galerie-section" id="galerie-commercial" style="grid-template-rows: 300px 300px;">
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mode'" alt="Mode">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Shooting mode</div><div class="galerie-item-cat">Commercial</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Boutique'" alt="Boutique">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Photo boutique</div><div class="galerie-item-cat">Commercial</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Cuisine'" alt="Restaurant">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Photo culinaire</div><div class="galerie-item-cat">Commercial</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Produit'" alt="Produit">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Photo produit</div><div class="galerie-item-cat">Commercial</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Architecture'" alt="Architecture">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Photo architecture</div><div class="galerie-item-cat">Commercial</div></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Equipe'" alt="Corporate">
+      <div class="galerie-item-overlay"><div class="galerie-item-title">Photo d'équipe</div><div class="galerie-item-cat">Commercial</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section fade-in" id="services" style="padding:0;">
+  <div style="padding: 64px 48px 32px;">
+    <div class="section-label">Prestations</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--blanc);">Mes services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1519741497674-4f8b1cb51af8?w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mariage'" alt="Mariage">
+      <div class="service-overlay">
+        <div class="service-tag">Cérémonie</div>
+        <div class="service-name">Mariage</div>
+        <div class="service-desc">Couverture complète de votre mariage de la préparation à la réception. Photos et vidéo disponibles.</div>
+        <div class="service-price">À partir de 150 000 FCFA</div>
+      </div>
+      <button class="service-btn" onclick="reserverService('Mariage')">Réserver</button>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Portrait'" alt="Portrait">
+      <div class="service-overlay">
+        <div class="service-tag">Individuel</div>
+        <div class="service-name">Portrait</div>
+        <div class="service-desc">Séances portraits professionnelles pour votre CV, réseaux sociaux ou usage personnel.</div>
+        <div class="service-price">À partir de 25 000 FCFA</div>
+      </div>
+      <button class="service-btn" onclick="reserverService('Portrait')">Réserver</button>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Evenement'" alt="Événement">
+      <div class="service-overlay">
+        <div class="service-tag">Corporate & Privé</div>
+        <div class="service-name">Événement</div>
+        <div class="service-desc">Conférences, baptêmes, anniversaires, soirées. Reportage photo complet avec livraison rapide.</div>
+        <div class="service-price">À partir de 75 000 FCFA</div>
+      </div>
+      <button class="service-btn" onclick="reserverService('Événement')">Réserver</button>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Cuisine'" alt="Commercial">
+      <div class="service-overlay">
+        <div class="service-tag">Business</div>
+        <div class="service-name">Commercial</div>
+        <div class="service-desc">Photos produits, culinaires, architecture et communication pour votre entreprise.</div>
+        <div class="service-price">À partir de 50 000 FCFA</div>
+      </div>
+      <button class="service-btn" onclick="reserverService('Commercial')">Réserver</button>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="fade-in" id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Photographe'" alt="Lamine photographe">
+    </div>
+    <div class="about-content">
+      <div class="section-label">À propos</div>
+      <h2>Ma passion,<br>votre souvenir</h2>
+      <p>Photographe professionnel basé à Dakar depuis plus de 10 ans. Passionné par la lumière, les émotions et les histoires humaines, je capture les moments qui comptent vraiment.</p>
+      <p>Formé à Paris et ayant travaillé avec des clients en Europe et en Afrique, je mets mon expertise au service de votre vision pour des images qui durent toute une vie.</p>
+      <div class="about-stats">
+        <div>
+          <div class="about-stat-val">300+</div>
+          <div class="about-stat-lbl">Mariages</div>
+        </div>
+        <div>
+          <div class="about-stat-val">10+</div>
+          <div class="about-stat-lbl">Ans d'expérience</div>
+        </div>
+        <div>
+          <div class="about-stat-val">98%</div>
+          <div class="about-stat-lbl">Clients satisfaits</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="section tarifs-bg fade-in" id="tarifs">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Investissement</div>
+      <h2>Tarifs & Formules</h2>
+    </div>
+  </div>
+  <div class="tarifs-grid">
+    <div class="tarif-card">
+      <span class="tarif-tag">Essentiel</span>
+      <div class="tarif-name">Portrait</div>
+      <div class="tarif-price" style="color:var(--or);">25 000 <small style="font-size:16px;font-weight:300;">FCFA</small></div>
+      <div class="tarif-desc">Séance portrait individuelle pour CV, profil pro ou usage personnel.</div>
+      <ul class="tarif-features">
+        <li><span class="tarif-check">✓</span> 1 heure de shooting</li>
+        <li><span class="tarif-check">✓</span> 15 photos retouchées</li>
+        <li><span class="tarif-check">✓</span> Livraison en 48h</li>
+        <li><span class="tarif-check">✓</span> Galerie en ligne privée</li>
+      </ul>
+      <button class="btn-ghost" style="width:100%;padding:14px;" onclick="reserverService('Portrait')">Réserver</button>
+    </div>
+    <div class="tarif-card featured">
+      <span class="tarif-tag">Le plus demandé</span>
+      <div class="tarif-name">Événement</div>
+      <div class="tarif-price">75 000 <small style="font-size:16px;font-weight:300;">FCFA</small></div>
+      <div class="tarif-desc">Couverture complète de votre événement (baptême, anniversaire, soirée).</div>
+      <ul class="tarif-features">
+        <li><span class="tarif-check">✓</span> 4 heures de couverture</li>
+        <li><span class="tarif-check">✓</span> 80+ photos retouchées</li>
+        <li><span class="tarif-check">✓</span> Livraison en 72h</li>
+        <li><span class="tarif-check">✓</span> Galerie en ligne privée</li>
+        <li><span class="tarif-check">✓</span> Tirage photo 20x30cm inclus</li>
+      </ul>
+      <button class="btn-or" style="width:100%;padding:14px;background:var(--noir);color:var(--or);" onclick="reserverService('Événement')">Réserver</button>
+    </div>
+    <div class="tarif-card">
+      <span class="tarif-tag">Premium</span>
+      <div class="tarif-name">Mariage</div>
+      <div class="tarif-price" style="color:var(--or);">150 000 <small style="font-size:16px;font-weight:300;">FCFA</small></div>
+      <div class="tarif-desc">Couverture complète de votre mariage du début à la fin.</div>
+      <ul class="tarif-features">
+        <li><span class="tarif-check">✓</span> Journée complète (8h)</li>
+        <li><span class="tarif-check">✓</span> 200+ photos retouchées</li>
+        <li><span class="tarif-check">✓</span> Album photo inclus</li>
+        <li><span class="tarif-check">✓</span> Livraison en 2 semaines</li>
+        <li><span class="tarif-check">✓</span> Séance engagement offerte</li>
+      </ul>
+      <button class="btn-ghost" style="width:100%;padding:14px;" onclick="reserverService('Mariage')">Réserver</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="fade-in" id="contact">
+  <div class="contact-grid">
+    <div class="contact-img">
+      <img src="https://images.unsplash.com/photo-1519741497674-4f8b1cb51af8?w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/C9A96E?text=Mariage'" alt="Contact">
+      <div class="contact-img-overlay"></div>
+    </div>
+    <div class="contact-form-wrap">
+      <div class="section-label">Contact</div>
+      <h2>Réservons<br>votre séance</h2>
+      <p>Remplissez le formulaire et je vous répondrai dans les 24h pour discuter de votre projet.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Votre nom</label><input id="ct-nom" type="text" placeholder="Moussa Diallo"></div>
+        <div class="form-group"><label>Téléphone</label><input id="ct-tel" type="tel" placeholder="+221 77 000 00 00"></div>
+      </div>
+      <div class="form-group">
+        <label>Type de prestation</label>
+        <select id="ct-service">
+          <option>Mariage — à partir de 150 000 FCFA</option>
+          <option>Événement — à partir de 75 000 FCFA</option>
+          <option>Portrait — à partir de 25 000 FCFA</option>
+          <option>Commercial — à partir de 50 000 FCFA</option>
+          <option>Autre demande</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Date souhaitée</label><input id="ct-date" type="date"></div>
+      <div class="form-group"><label>Décrivez votre projet</label><textarea id="ct-msg" rows="3" placeholder="Lieu, nombre de personnes, style souhaité..."></textarea></div>
+      <button class="btn-or" style="width:100%;padding:15px;" onclick="envoyerContact()">💬 Envoyer via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lamine<span>.</span>Photo</div>
+  <p>© 2026 Lamine Photographe — Dakar, Sénégal</p>
+  <div class="footer-links">
+    <a>Instagram</a>
+    <a>Facebook</a>
+    <a>WhatsApp</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/221770000000" class="float-wa">💬</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function showGalerie(cat) {
+    document.querySelectorAll('.galerie-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('galerie-' + cat).classList.add('active');
+    const labels = { tous: 'Tous', mariage: 'Mariages', portrait: 'Portraits', evenement: 'Événements', commercial: 'Commercial' };
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      if (b.textContent === labels[cat]) b.classList.add('active');
+    });
+  }
+
+  function reserverService(service) {
+    const select = document.getElementById('ct-service');
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].text.toLowerCase().includes(service.toLowerCase())) {
+        select.selectedIndex = i; break;
+      }
+    }
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function envoyerContact() {
+    const nom = document.getElementById('ct-nom').value.trim();
+    const tel = document.getElementById('ct-tel').value.trim();
+    const service = document.getElementById('ct-service').value;
+    const date = document.getElementById('ct-date').value;
+    const msg = document.getElementById('ct-msg').value.trim();
+
+    if (!nom || !tel) { alert('Veuillez remplir votre nom et votre téléphone.'); return; }
+
+    let message = `📸 *Demande de réservation — Lamine Photo*\n\n`;
+    message += `👤 *Nom :* ${nom}\n`;
+    message += `📞 *Téléphone :* ${tel}\n`;
+    message += `📷 *Prestation :* ${service}\n`;
+    if (date) message += `📅 *Date souhaitée :* ${new Date(date).toLocaleDateString('fr-FR')}\n`;
+    if (msg) message += `💬 *Projet :* ${msg}\n`;
+    message += `\nMerci de me contacter pour discuter de mon projet !`;
+
+    window.open('https://wa.me/221770000000?text=' + encodeURIComponent(message), '_blank');
+  }
+</script>
+</body>
+</html>

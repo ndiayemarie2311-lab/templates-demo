@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Teranga — Dakar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rouge: #C0392B;
+      --rouge-light: #FDECEA;
+      --or: #E67E22;
+      --noir: #1A0A00;
+      --blanc: #FFFDF9;
+      --gris: #7A6A5A;
+      --border: rgba(192,57,43,0.2);
+      --bg2: #FDF6EE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--blanc); color: var(--noir); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 48px;
+      background: rgba(255,253,249,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 400; letter-spacing: .02em; }
+    .nav-logo span { color: var(--rouge); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 13px; color: var(--gris); transition: color .2s; cursor: pointer; }
+    .nav-links a:hover { color: var(--rouge); }
+    .nav-cta { background: var(--rouge) !important; color: #fff !important; padding: 10px 24px !important; border-radius: 4px; font-weight: 500 !important; }
+    .nav-cart { position: relative; cursor: pointer; background: var(--or); color: #fff; padding: 10px 20px; border-radius: 4px; font-size: 13px; font-weight: 500; border: none; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 8px; }
+    .cart-count { background: var(--rouge); color: #fff; font-size: 11px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    /* PANIER */
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; }
+    .cart-overlay.open { display: block; }
+    .cart-panel {
+      position: fixed; top: 0; right: -420px; width: 420px; height: 100vh;
+      background: var(--blanc); z-index: 201; display: flex; flex-direction: column;
+      transition: right .35s ease; box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    }
+    .cart-panel.open { right: 0; }
+    .cart-header { padding: 24px; border-bottom: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .cart-header h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; }
+    .cart-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--gris); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-empty { text-align: center; padding: 60px 20px; color: var(--gris); font-size: 14px; }
+    .cart-empty span { font-size: 48px; display: block; margin-bottom: 16px; }
+    .cart-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 0.5px solid var(--border); }
+    .cart-item-img { width: 64px; height: 64px; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+    .cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .cart-item-price { font-size: 13px; color: var(--rouge); font-weight: 600; }
+    .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 0.5px solid var(--border); background: none; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--noir); transition: background .2s; }
+    .qty-btn:hover { background: var(--rouge-light); }
+    .qty-val { font-size: 14px; font-weight: 500; min-width: 20px; text-align: center; }
+    .cart-item-remove { color: var(--gris); cursor: pointer; font-size: 18px; padding: 4px; transition: color .2s; }
+    .cart-item-remove:hover { color: var(--rouge); }
+    .cart-footer { padding: 20px 24px; border-top: 0.5px solid var(--border); background: var(--bg2); }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .cart-total span { font-size: 15px; color: var(--gris); }
+    .cart-total strong { font-size: 20px; font-weight: 600; color: var(--rouge); font-family: 'Playfair Display', serif; }
+    .cart-wa-btn { width: 100%; padding: 14px; background: #25D366; color: #fff; border: none; border-radius: 4px; font-size: 14px; font-weight: 500; font-family: 'Outfit', sans-serif; cursor: pointer; transition: opacity .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .cart-wa-btn:hover { opacity: .88; }
+    .cart-clear { width: 100%; padding: 10px; background: none; border: 0.5px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--gris); cursor: pointer; margin-top: 10px; font-family: 'Outfit', sans-serif; transition: all .2s; }
+    .cart-clear:hover { background: var(--rouge-light); color: var(--rouge); border-color: var(--rouge); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden; padding-top: 80px;
+    }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(26,10,0,0.85) 0%, rgba(26,10,0,0.4) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 0 48px; max-width: 680px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(230,126,34,0.2); border: 0.5px solid var(--or);
+      color: var(--or); font-size: 12px; padding: 6px 16px;
+      border-radius: 20px; margin-bottom: 24px; letter-spacing: .05em;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px; font-weight: 400; line-height: 1.08;
+      color: #fff; margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--or); }
+    .hero p { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 36px; max-width: 460px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-rouge { background: var(--rouge); color: #fff; padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 500; font-family: 'Outfit', sans-serif; border: none; cursor: pointer; transition: opacity .2s; }
+    .btn-rouge:hover { opacity: .88; }
+    .btn-outline-white { background: transparent; color: #fff; padding: 14px 32px; border-radius: 4px; font-size: 14px; font-family: 'Outfit', sans-serif; border: 0.5px solid rgba(255,255,255,0.4); cursor: pointer; transition: all .2s; }
+    .btn-outline-white:hover { border-color: var(--or); color: var(--or); }
+    .hero-infos { display: flex; gap: 40px; margin-top: 48px; padding-top: 40px; border-top: 0.5px solid rgba(255,255,255,0.15); }
+    .hero-info-val { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--or); }
+    .hero-info-lbl { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    /* SECTIONS */
+    .section { padding: 96px 48px; }
+    .section-label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--rouge); margin-bottom: 10px; }
+    .section h2 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; margin-bottom: 12px; }
+    .section-desc { font-size: 15px; color: var(--gris); margin-bottom: 48px; line-height: 1.7; max-width: 560px; }
+
+    /* MENU */
+    .menu-bg { background: var(--bg2); }
+    .cat-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+    .cat-btn { padding: 10px 24px; font-size: 13px; cursor: pointer; font-family: 'Outfit', sans-serif; border: 0.5px solid var(--border); background: transparent; color: var(--gris); border-radius: 4px; transition: all .2s; }
+    .cat-btn.active, .cat-btn:hover { background: var(--rouge); color: #fff; border-color: var(--rouge); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .menu-section { display: none; }
+    .menu-section.active { display: grid; }
+
+    .menu-card {
+      background: var(--blanc); border-radius: 8px;
+      overflow: hidden; border: 0.5px solid var(--border);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(192,57,43,0.12); }
+    .menu-img { height: 220px; overflow: hidden; position: relative; }
+    .menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .menu-card:hover .menu-img img { transform: scale(1.06); }
+    .menu-badge { position: absolute; top: 12px; left: 12px; background: var(--rouge); color: #fff; font-size: 10px; padding: 4px 10px; border-radius: 20px; letter-spacing: .06em; text-transform: uppercase; }
+    .menu-badge.or { background: var(--or); }
+    .menu-badge.vert { background: #27ae60; }
+    .menu-body { padding: 16px; }
+    .menu-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; margin-bottom: 6px; }
+    .menu-desc { font-size: 12px; color: var(--gris); line-height: 1.6; margin-bottom: 12px; }
+    .menu-footer { display: flex; justify-content: space-between; align-items: center; }
+    .menu-price { font-size: 16px; font-weight: 600; color: var(--rouge); }
+    .menu-order { background: var(--rouge-light); color: var(--rouge); font-size: 11px; padding: 6px 14px; border-radius: 4px; cursor: pointer; border: none; font-family: 'Outfit', sans-serif; font-weight: 500; transition: background .2s; }
+    .menu-order:hover { background: var(--rouge); color: #fff; }
+
+    /* AMBIANCE */
+    .ambiance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .ambiance-img { overflow: hidden; cursor: pointer; }
+    .ambiance-img img { width: 100%; height: 280px; object-fit: cover; transition: transform .5s; }
+    .ambiance-img:hover img { transform: scale(1.05); }
+    .ambiance-img.tall img { height: 564px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-img { height: 520px; border-radius: 4px; overflow: hidden; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text .section-label { margin-bottom: 10px; }
+    .about-text p { font-size: 15px; color: var(--gris); line-height: 1.9; margin-bottom: 20px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .about-tag { font-size: 12px; padding: 6px 16px; border: 0.5px solid var(--border); border-radius: 20px; color: var(--gris); }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .service-card { padding: 28px 20px; border: 0.5px solid var(--border); border-radius: 8px; text-align: center; transition: all .2s; }
+    .service-card:hover { background: var(--rouge-light); border-color: var(--rouge); }
+    .service-icon { font-size: 32px; margin-bottom: 14px; }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; margin-bottom: 8px; }
+    .service-card p { font-size: 12px; color: var(--gris); line-height: 1.6; }
+
+    /* CONTACT */
+    .contact { background: var(--noir); }
+    .contact h2 { color: #fff; }
+    .contact .section-desc { color: rgba(255,255,255,0.5); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .contact-map { height: 300px; background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; margin-bottom: 28px; }
+    .contact-map img { width: 100%; height: 100%; object-fit: cover; opacity: .6; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .contact-icon { font-size: 20px; }
+    .contact-detail-text strong { color: #fff; display: block; font-size: 14px; margin-bottom: 3px; }
+    .contact-detail-text span { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--or); }
+    .form-group input, .form-group textarea, .form-group select { background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.15); color: #fff; padding: 12px 16px; font-size: 14px; font-family: 'Outfit', sans-serif; outline: none; border-radius: 4px; transition: border-color .2s; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--or); }
+    .form-group select option { background: var(--noir); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* FOOTER */
+    footer { background: #0d0500; padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid rgba(192,57,43,0.2); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; }
+    .footer-logo span { color: var(--rouge); }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); transition: color .2s; }
+    .footer-links a:hover { color: var(--or); }
+
+    .float-wa { position: fixed; bottom: 28px; right: 28px; background: #25D366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 1000; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .2s; }
+    .float-wa:hover { transform: scale(1.1); }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero-content { padding: 100px 24px 80px; }
+      .hero h1 { font-size: 42px; }
+      .section { padding: 64px 24px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .ambiance-grid { grid-template-columns: 1fr 1fr; }
+      .ambiance-img.tall img { height: 280px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-infos { gap: 24px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+    @media (max-width: 500px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Restaurant <span>Teranga</span></div>
+  <div class="nav-links">
+    <a onclick="showMenu('tous')">Menu</a>
+    <a href="#ambiance">Ambiance</a>
+    <a href="#about">À propos</a>
+    <a href="#contact" class="nav-cta">Réserver</a>
+    <button class="nav-cart" onclick="toggleCart()">🛒 Panier <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80" alt="Restaurant Teranga">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🍽️ Restaurant africain — Dakar 🇸🇳</div>
+    <h1>La cuisine<br><em>sénégalaise</em><br>dans toute sa splendeur</h1>
+    <p>Savourez les meilleurs plats traditionnels sénégalais dans une ambiance chaleureuse et authentique. Thiéboudienne, yassa, mafé — une expérience inoubliable.</p>
+    <div class="hero-btns">
+      <button class="btn-rouge" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Voir le menu</button>
+      <button class="btn-outline-white" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Réserver une table</button>
+    </div>
+    <div class="hero-infos">
+      <div><div class="hero-info-val">15+</div><div class="hero-info-lbl">Ans d'expérience</div></div>
+      <div><div class="hero-info-val">50+</div><div class="hero-info-lbl">Plats au menu</div></div>
+      <div><div class="hero-info-val">5★</div><div class="hero-info-lbl">Note clients</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu-bg fade-in" id="menu">
+  <div class="section-label">Notre carte</div>
+  <h2>Le menu du restaurant</h2>
+  <p class="section-desc">Tous nos plats sont préparés avec des ingrédients frais et locaux, selon les recettes traditionnelles sénégalaises.</p>
+
+  <div class="cat-nav">
+    <button class="cat-btn active" onclick="showMenu('tous')">Tous les plats</button>
+    <button class="cat-btn" onclick="showMenu('riz')">Plats de riz</button>
+    <button class="cat-btn" onclick="showMenu('viande')">Viandes & Poissons</button>
+    <button class="cat-btn" onclick="showMenu('entree')">Entrées</button>
+    <button class="cat-btn" onclick="showMenu('boisson')">Boissons</button>
+    <button class="cat-btn" onclick="showMenu('dessert')">Desserts</button>
+  </div>
+
+  <!-- TOUS -->
+  <div class="menu-grid menu-section active" id="menu-tous">
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=80" alt="Thiéboudienne">
+        <div class="menu-badge or">Spécialité</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Thiéboudienne</div>
+        <div class="menu-desc">Le plat national sénégalais — riz au poisson avec légumes frais et sauce tomate parfumée.</div>
+        <div class="menu-footer"><span class="menu-price">3 500 FCFA</span><button class="menu-order" onclick="ajouterAuPanier('Thiéboudienne', 3500, 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=100&q=80')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&q=80" alt="Yassa Poulet">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Yassa Poulet</div>
+        <div class="menu-desc">Poulet mariné aux oignons et citron, mijoté lentement. Servi avec riz blanc.</div>
+        <div class="menu-footer"><span class="menu-price">3 000 FCFA</span><button class="menu-order" onclick="ajouterAuPanier('Yassa Poulet', 3000, 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=100&q=80')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Mafé">
+        <div class="menu-badge vert">Végétarien</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Mafé Légumes</div>
+        <div class="menu-desc">Sauce d'arachide onctueuse avec légumes de saison. Accompagné de riz blanc.</div>
+        <div class="menu-footer"><span class="menu-price">2 500 FCFA</span><button class="menu-order" onclick="ajouterAuPanier('Mafé Légumes', 2500, 'https://images.unsplash.com/photo-1547592180-85f173990554?w=100&q=80')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Thiou Boeuf">
+        <div class="menu-badge">Nouveau</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Thiou Boeuf</div>
+        <div class="menu-desc">Ragoût de boeuf en sauce tomate avec pommes de terre et carottes.</div>
+        <div class="menu-footer"><span class="menu-price">4 000 FCFA</span><button class="menu-order" onclick="ajouterAuPanier('Thiou Boeuf', 4000, 'https://images.unsplash.com/photo-1544025162-d76694265947?w=100&q=80')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Brochettes">
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Brochettes de Boeuf</div>
+        <div class="menu-desc">Brochettes marinées grillées au charbon, servies avec oignons et piments.</div>
+        <div class="menu-footer"><span class="menu-price">3 500 FCFA</span><button class="menu-order" onclick="ajouterAuPanier('Brochettes de Boeuf', 3500, 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=100&q=80')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=500&q=80" alt="Jus Bissap">
+        <div class="menu-badge or">Maison</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Jus Bissap</div>
+        <div class="menu-desc">Jus d'hibiscus maison, légèrement sucré et parfumé à la menthe fraîche.</div>
+        <div class="menu-footer"><span class="menu-price">500 FCFA</span><button class="menu-order" onclick="ajouterAuPanier('Jus Bissap', 500, 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=100&q=80')">Commander</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIZ -->
+  <div class="menu-grid menu-section" id="menu-riz">
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=80" alt="Thiéboudienne">
+        <div class="menu-badge or">Spécialité</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Thiéboudienne</div>
+        <div class="menu-desc">Le plat national — riz au poisson avec légumes frais et sauce tomate.</div>
+        <div class="menu-footer"><span class="menu-price">3 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500&q=80" alt="Riz au Gras">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Riz au Gras Poulet</div>
+        <div class="menu-desc">Riz parfumé cuit dans le bouillon de poulet avec épices traditionnelles.</div>
+        <div class="menu-footer"><span class="menu-price">3 000 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80" alt="Riz Sauté">
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Riz Sauté Crevettes</div>
+        <div class="menu-desc">Riz sauté aux crevettes fraîches, légumes croquants et sauce soja.</div>
+        <div class="menu-footer"><span class="menu-price">4 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500&q=80" alt="Thiébou Yap">
+        <div class="menu-badge">Nouveau</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Thiébou Yap</div>
+        <div class="menu-desc">Thiéboudienne à la viande de boeuf avec légumes du jardin.</div>
+        <div class="menu-footer"><span class="menu-price">4 000 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1516714819001-8ee7a13b71d7?w=500&q=80" alt="Riz Mafé">
+        <div class="menu-badge vert">Végétarien</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Riz Mafé Légumes</div>
+        <div class="menu-desc">Riz blanc accompagné de sauce arachide aux légumes frais.</div>
+        <div class="menu-footer"><span class="menu-price">2 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Riz Yassa">
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Riz Yassa Poisson</div>
+        <div class="menu-desc">Poisson mariné aux oignons et citron sur riz blanc parfumé.</div>
+        <div class="menu-footer"><span class="menu-price">3 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIANDE -->
+  <div class="menu-grid menu-section" id="menu-viande">
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Brochettes">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Brochettes de Boeuf</div>
+        <div class="menu-desc">Brochettes marinées grillées au charbon, servies avec oignons et piments.</div>
+        <div class="menu-footer"><span class="menu-price">3 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Poulet Grillé">
+        <div class="menu-badge or">Spécialité</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Poulet Grillé Épicé</div>
+        <div class="menu-desc">Demi-poulet mariné aux épices sénégalaises, grillé lentement.</div>
+        <div class="menu-footer"><span class="menu-price">4 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80" alt="Poisson Grillé">
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Thiof Grillé</div>
+        <div class="menu-desc">Thiof (mérou) grillé entier, mariné à l'ail et au citron.</div>
+        <div class="menu-footer"><span class="menu-price">6 000 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1529694157872-4e0c0f3b238b?w=500&q=80" alt="Côtes Agneau">
+        <div class="menu-badge">Nouveau</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Côtes d'Agneau</div>
+        <div class="menu-desc">Côtes d'agneau grillées aux herbes, accompagnées de légumes rôtis.</div>
+        <div class="menu-footer"><span class="menu-price">7 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&q=80" alt="Crevettes">
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Crevettes Sautées</div>
+        <div class="menu-desc">Grosses crevettes sautées à l'ail, beurre et persil frais.</div>
+        <div class="menu-footer"><span class="menu-price">5 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=500&q=80" alt="Merguez">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Merguez Grillées</div>
+        <div class="menu-desc">Merguez maison grillées, servies avec pain et sauce harissa.</div>
+        <div class="menu-footer"><span class="menu-price">2 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTRÉES -->
+  <div class="menu-grid menu-section" id="menu-entree">
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80" alt="Salade Fraîche">
+        <div class="menu-badge vert">Végétarien</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Salade Fraîche</div>
+        <div class="menu-desc">Mélange de crudités fraîches avec vinaigrette maison au citron.</div>
+        <div class="menu-footer"><span class="menu-price">1 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=500&q=80" alt="Soupe Kandja">
+        <div class="menu-badge or">Spécialité</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Soupe Kandja</div>
+        <div class="menu-desc">Soupe d'okra traditionnelle sénégalaise au poisson fumé.</div>
+        <div class="menu-footer"><span class="menu-price">1 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=500&q=80" alt="Accara">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Accara (Beignets)</div>
+        <div class="menu-desc">Beignets de haricots niébé croustillants, servis chauds avec tamarin.</div>
+        <div class="menu-footer"><span class="menu-price">1 000 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Velouté">
+        <div class="menu-badge vert">Végétarien</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Velouté de Légumes</div>
+        <div class="menu-desc">Velouté onctueux de légumes du marché, crème fraîche et coriandre.</div>
+        <div class="menu-footer"><span class="menu-price">1 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?w=500&q=80" alt="Pastels">
+        <div class="menu-badge">Nouveau</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Pastels au Poisson</div>
+        <div class="menu-desc">Chaussons croustillants farcis au poisson épicé, frits à la perfection.</div>
+        <div class="menu-footer"><span class="menu-price">1 200 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=500&q=80" alt="Tartines Avocat">
+        <div class="menu-badge vert">Végétarien</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Tartines Avocat</div>
+        <div class="menu-desc">Pain grillé maison, avocat frais, tomates cerises et citron.</div>
+        <div class="menu-footer"><span class="menu-price">1 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOISSONS -->
+  <div class="menu-grid menu-section" id="menu-boisson">
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=500&q=80" alt="Jus Bissap">
+        <div class="menu-badge or">Maison</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Jus Bissap</div>
+        <div class="menu-desc">Jus d'hibiscus maison légèrement sucré, parfumé à la menthe fraîche.</div>
+        <div class="menu-footer"><span class="menu-price">500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=500&q=80" alt="Jus Bouye">
+        <div class="menu-badge or">Maison</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Jus de Bouye</div>
+        <div class="menu-desc">Jus de pain de singe frais, naturellement vitaminé et rafraîchissant.</div>
+        <div class="menu-footer"><span class="menu-price">600 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=500&q=80" alt="Jus Gingembre">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Jus Gingembre-Citron</div>
+        <div class="menu-desc">Jus énergisant au gingembre frais, citron et miel naturel.</div>
+        <div class="menu-footer"><span class="menu-price">700 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80" alt="Eau Naturelle">
+        <div class="menu-badge vert">Nature</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Eau Minérale</div>
+        <div class="menu-desc">Eau minérale naturelle ou gazeuse, froide ou tempérée.</div>
+        <div class="menu-footer"><span class="menu-price">300 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=500&q=80" alt="Thé Ataya">
+        <div class="menu-badge or">Traditionnel</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Thé Ataya</div>
+        <div class="menu-desc">Thé vert traditionnel sénégalais à la menthe, servi en trois verres.</div>
+        <div class="menu-footer"><span class="menu-price">500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=500&q=80" alt="Jus Ditax">
+        <div class="menu-badge">Nouveau</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Jus Ditax</div>
+        <div class="menu-desc">Jus de Chrysophyllum albidum local, acidulé et rafraîchissant.</div>
+        <div class="menu-footer"><span class="menu-price">600 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="menu-grid menu-section" id="menu-dessert">
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80" alt="Thiakry">
+        <div class="menu-badge or">Traditionnel</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Thiakry</div>
+        <div class="menu-desc">Couscous de mil au lait caillé sucré avec vanille et noix de coco.</div>
+        <div class="menu-footer"><span class="menu-price">1 000 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80" alt="Lakh">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Lakh au Lait</div>
+        <div class="menu-desc">Bouillie de mil crémeuse sucrée, agrémentée de beurre de karité.</div>
+        <div class="menu-footer"><span class="menu-price">800 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80" alt="Gâteau Maison">
+        <div class="menu-badge">Nouveau</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Gâteau Maison</div>
+        <div class="menu-desc">Moelleux à la noix de coco et vanille de Madagascar, fait maison.</div>
+        <div class="menu-footer"><span class="menu-price">1 200 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&q=80" alt="Glace Tropicale">
+        <div class="menu-badge or">Maison</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Glace Tropicale</div>
+        <div class="menu-desc">Glace artisanale aux fruits tropicaux : mangue, papaye, ananas.</div>
+        <div class="menu-footer"><span class="menu-price">1 500 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=500&q=80" alt="Salade Fruits">
+        <div class="menu-badge vert">Végétarien</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Salade de Fruits</div>
+        <div class="menu-desc">Assortiment de fruits frais de saison avec sirop de menthe.</div>
+        <div class="menu-footer"><span class="menu-price">1 000 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=80" alt="Crème Caramel">
+        <div class="menu-badge">Populaire</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Crème Caramel</div>
+        <div class="menu-desc">Crème caramel maison, onctueuse et légère, servie bien fraîche.</div>
+        <div class="menu-footer"><span class="menu-price">1 200 FCFA</span><button class="menu-order">Commander</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIANCE -->
+<section class="section fade-in" id="ambiance" style="padding-bottom: 0;">
+  <div class="section-label">Notre espace</div>
+  <h2>L'ambiance Teranga</h2>
+  <p class="section-desc">Un cadre chaleureux et authentique pour vos repas en famille, entre amis ou en amoureux.</p>
+</section>
+<div class="ambiance-grid">
+  <div style="display:grid; grid-template-rows: 1fr 1fr; gap: 4px;">
+    <div class="ambiance-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Intérieur restaurant"></div>
+    <div class="ambiance-img"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Table dressée"></div>
+  </div>
+  <div class="ambiance-img tall"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Plat signature"></div>
+  <div style="display:grid; grid-template-rows: 1fr 1fr; gap: 4px;">
+    <div class="ambiance-img"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="Bar"></div>
+    <div class="ambiance-img"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Terrasse"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section fade-in" id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80" alt="Chef cuisinier">
+    </div>
+    <div class="about-text">
+      <div class="section-label">Notre histoire</div>
+      <h2>La tradition au service du goût</h2>
+      <p>Fondé il y a plus de 15 ans à Dakar, le Restaurant Teranga perpétue les traditions culinaires sénégalaises avec passion et authenticité. Notre chef, formé aux meilleures tables du Sénégal et de France, revisite les classiques avec une touche de modernité.</p>
+      <p>Chaque plat raconte une histoire — celle d'une famille, d'un quartier, d'une région. Nous sourçons nos ingrédients directement auprès des producteurs locaux pour garantir fraîcheur et qualité.</p>
+      <div class="about-tags">
+        <span class="about-tag">🌿 Ingrédients locaux</span>
+        <span class="about-tag">👨‍🍳 Chef expérimenté</span>
+        <span class="about-tag">🎉 Événements privés</span>
+        <span class="about-tag">🚚 Livraison disponible</span>
+        <span class="about-tag">🍃 Options végétariennes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section fade-in" style="background: var(--bg2);">
+  <div class="section-label">Nos prestations</div>
+  <h2>Services disponibles</h2>
+  <p class="section-desc">Au restaurant ou chez vous, nous vous offrons une expérience culinaire exceptionnelle.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🍽️</div>
+      <h3>Déjeuner & Dîner</h3>
+      <p>Ouvert tous les jours pour le déjeuner et le dîner dans un cadre chaleureux.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎉</div>
+      <h3>Événements privés</h3>
+      <p>Location de salle pour mariages, baptêmes, anniversaires et réunions d'affaires.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚚</div>
+      <h3>Livraison à domicile</h3>
+      <p>Livraison rapide dans tout Dakar. Commandez par WhatsApp ou téléphone.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🍱</div>
+      <h3>Traiteur & Catering</h3>
+      <p>Service traiteur pour vos événements professionnels et cérémonies familiales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact fade-in" id="contact">
+  <div class="section-label">Réservation & Contact</div>
+  <h2>Venez nous rendre visite</h2>
+  <p class="section-desc">Réservez votre table ou passez commande directement par téléphone ou WhatsApp.</p>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-map">
+        <img src="https://images.unsplash.com/photo-1524813686514-a57563d77965?w=600&q=80" alt="Localisation">
+      </div>
+      <div class="contact-detail"><span class="contact-icon">📍</span><div class="contact-detail-text"><strong>Adresse</strong><span>Avenue Cheikh Anta Diop, Dakar, Sénégal</span></div></div>
+      <div class="contact-detail"><span class="contact-icon">📞</span><div class="contact-detail-text"><strong>Téléphone / WhatsApp</strong><span>+221 77 000 00 00</span></div></div>
+      <div class="contact-detail"><span class="contact-icon">🕐</span><div class="contact-detail-text"><strong>Horaires d'ouverture</strong><span>Lun–Dim : 12h00 – 23h00</span></div></div>
+      <div class="contact-detail"><span class="contact-icon">📧</span><div class="contact-detail-text"><strong>Email</strong><span>contact@restaurantteranga.sn</span></div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Votre nom</label><input id="res-nom" type="text" placeholder="Moussa Diallo"></div>
+        <div class="form-group"><label>Téléphone</label><input id="res-tel" type="tel" placeholder="+221 77 000 00 00"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date souhaitée</label><input id="res-date" type="date"></div>
+        <div class="form-group"><label>Nombre de personnes</label><select id="res-nb"><option>1 personne</option><option>2 personnes</option><option>3-4 personnes</option><option>5-10 personnes</option><option>10+ personnes</option></select></div>
+      </div>
+      <div class="form-group">
+        <label>Type de réservation</label>
+        <select id="res-type"><option>Déjeuner</option><option>Dîner</option><option>Événement privé</option><option>Traiteur / Catering</option></select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea id="res-msg" rows="3" placeholder="Précisions, allergies, demandes spéciales..."></textarea></div>
+      <button class="btn-rouge" style="width:100%; padding:16px; border-radius:4px;" onclick="reserverTable()">Réserver ma table</button>
+    </div>
+  </div>
+</section>
+
+<!-- PANIER -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>🛒 Mon panier</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty"><span>🍽️</span>Votre panier est vide.<br>Ajoutez des plats depuis le menu !</div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total">
+      <span>Total commande</span>
+      <strong id="cart-total">0 FCFA</strong>
+    </div>
+    <button class="cart-wa-btn" onclick="commanderWhatsApp()">💬 Commander via WhatsApp</button>
+    <button class="cart-clear" onclick="viderPanier()">Vider le panier</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Restaurant <span>Teranga</span></div>
+  <p>© 2026 Restaurant Teranga — Tous droits réservés</p>
+  <div class="footer-links"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">WhatsApp</a></div>
+</footer>
+
+<a href="https://wa.me/221770000000" class="float-wa" title="Commander par WhatsApp">💬</a>
+
+<script>
+  // Fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Menu filter
+  function showMenu(cat) {
+    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('menu-' + cat).classList.add('active');
+    const labels = { tous: 'Tous les plats', riz: 'Plats de riz', viande: 'Viandes & Poissons', entree: 'Entrées', boisson: 'Boissons', dessert: 'Desserts' };
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      if (b.textContent === labels[cat]) b.classList.add('active');
+    });
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── PANIER ──
+  let panier = [];
+
+  function toggleCart() {
+    document.getElementById('cart-panel').classList.toggle('open');
+    document.getElementById('cart-overlay').classList.toggle('open');
+  }
+
+  function ajouterAuPanier(nom, prix, img) {
+    const existant = panier.find(p => p.nom === nom);
+    if (existant) {
+      existant.qty++;
+    } else {
+      panier.push({ nom, prix, img, qty: 1 });
+    }
+    mettreAJourPanier();
+    toggleCart();
+  }
+
+  function changerQty(nom, delta) {
+    const item = panier.find(p => p.nom === nom);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) panier = panier.filter(p => p.nom !== nom);
+    mettreAJourPanier();
+  }
+
+  function supprimerItem(nom) {
+    panier = panier.filter(p => p.nom !== nom);
+    mettreAJourPanier();
+  }
+
+  function viderPanier() {
+    panier = [];
+    mettreAJourPanier();
+  }
+
+  function mettreAJourPanier() {
+    const total = panier.reduce((s, p) => s + p.prix * p.qty, 0);
+    const count = panier.reduce((s, p) => s + p.qty, 0);
+
+    // Mettre à jour le compteur
+    document.getElementById('cart-count').textContent = count;
+
+    // Mettre à jour le total
+    document.getElementById('cart-total').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+
+    // Afficher/masquer footer
+    document.getElementById('cart-footer').style.display = panier.length > 0 ? 'block' : 'none';
+
+    // Afficher les articles
+    const container = document.getElementById('cart-items');
+    if (panier.length === 0) {
+      container.innerHTML = '<div class="cart-empty"><span>🍽️</span>Votre panier est vide.<br>Ajoutez des plats depuis le menu !</div>';
+      return;
+    }
+
+    container.innerHTML = panier.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img">
+          <img src="${item.img}" alt="${item.nom}">
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.nom}</div>
+          <div class="cart-item-price">${(item.prix * item.qty).toLocaleString('fr-FR')} FCFA</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changerQty('${item.nom.replace(/'/g, "\\'")}', -1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changerQty('${item.nom.replace(/'/g, "\\'")}', 1)">+</button>
+          </div>
+        </div>
+        <span class="cart-item-remove" onclick="supprimerItem('${item.nom.replace(/'/g, "\\'")}')">🗑</span>
+      </div>
+    `).join('');
+  }
+
+  function commanderWhatsApp() {
+    if (panier.length === 0) return;
+    const total = panier.reduce((s, p) => s + p.prix * p.qty, 0);
+    let msg = '🍽️ *Nouvelle commande — Restaurant Teranga*\n\n';
+    panier.forEach(p => {
+      msg += `• ${p.nom} x${p.qty} — ${(p.prix * p.qty).toLocaleString('fr-FR')} FCFA\n`;
+    });
+    msg += `\n💰 *Total : ${total.toLocaleString('fr-FR')} FCFA*\n\nMerci de confirmer ma commande !`;
+    const url = 'https://wa.me/221770000000?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+  }
+  function reserverTable() {
+    const nom = document.getElementById('res-nom').value.trim();
+    const tel = document.getElementById('res-tel').value.trim();
+    const date = document.getElementById('res-date').value;
+    const nb = document.getElementById('res-nb').value;
+    const type = document.getElementById('res-type').value;
+    const msg = document.getElementById('res-msg').value.trim();
+
+    if (!nom || !tel) {
+      alert('Veuillez remplir votre nom et votre téléphone.');
+      return;
+    }
+
+    let message = `🍽️ *Demande de réservation — Restaurant Teranga*\n\n`;
+    message += `👤 *Nom :* ${nom}\n`;
+    message += `📞 *Téléphone :* ${tel}\n`;
+    if (date) message += `📅 *Date :* ${new Date(date).toLocaleDateString('fr-FR')}\n`;
+    message += `👥 *Nombre de personnes :* ${nb}\n`;
+    message += `🍽️ *Type :* ${type}\n`;
+    if (msg) message += `💬 *Message :* ${msg}\n`;
+    message += `\nMerci de confirmer ma réservation !`;
+
+    window.open('https://wa.me/221770000000?text=' + encodeURIComponent(message), '_blank');
+  }
+  document.querySelectorAll('.menu-order').forEach(btn => {
+    if (!btn.getAttribute('onclick')) {
+      const card = btn.closest('.menu-card');
+      const nom = card.querySelector('.menu-name').textContent;
+      const prixText = card.querySelector('.menu-price').textContent.replace(/\s/g, '').replace('FCFA', '');
+      const prix = parseInt(prixText);
+      const img = card.querySelector('img').src.replace('w=500', 'w=100');
+      btn.onclick = () => ajouterAuPanier(nom, prix, img);
+    }
+  });
+</script>
+</body>
+</html>
